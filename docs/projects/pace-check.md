@@ -8,7 +8,7 @@ order_index: 1
 
 #### A brief analysis of one of my runs tracked with the Strava App
 
-If you're a runner or cyclist, you probably use the mobile app [Strava](https://www.strava.com/) to track your workouts and analyze how you did. I'm a big fan of the app, but was disapointed to hear that they [recently took away a few features](https://www.dcrainmaker.com/2020/05/strava-cuts-off-leaderboard-for-free-users-reduces-3rd-party-apps-for-all-and-more.html) for free, non-subscribing users. Even before that, free users had limited access to the workout analyses. 
+If you're a runner or cyclist, you probably use the mobile app [Strava](https://www.strava.com/) to track your workouts and analyze how you did. I'm a big fan of the app, but was disapointed to hear that they [recently took away a few features](https://www.dcrainmaker.com/2020/05/strava-leaderboard-reduces.html) for free, non-subscribing users. Even before that, free users had limited access to the workout analyses.
 
 As users are legally entitled to access all data collected about them via the [CCPA](https://en.wikipedia.org/wiki/California_Consumer_Privacy_Act), I figured can analyze my own workouts!
 
@@ -27,7 +27,7 @@ import matplotlib.pyplot as plt
 import datetime
 ```
 
-Excersize data can be downloaded from the [Strava Website](https://support.strava.com/hc/en-us/articles/216918437-Exporting-your-Data-and-Bulk-Export). I have already downloaded a GPX file of one of my runs. 
+Excersize data can be downloaded from the [Strava Website](https://support.strava.com/en-us/articles/15401919-how-do-i-export-my-strava-data). I have already downloaded a GPX file of one of my runs.
 
 A [GPX file](https://en.wikipedia.org/wiki/GPS_Exchange_Format) is a geospatial file type, organized with an XML schema. I like to think of these as a file type that might be used by a GPS device: usually it has a start, an end, and intermediate points which are connected by line segments.
 
@@ -336,7 +336,7 @@ $$distance = rate \times time \ \ \ \ \rightarrow \ \ \ \  rate = \frac{distance
 We can calculate $time$ from the `time` field in `pings` by taking the time difference between each ping. We can calculate $distance$ from the `geometery` field in `pings` by taking the spatial difference between each ping. By dividing the two, we get $rate$, which is my running pace between each point. Ideally, this should be in Minutes Per Mile. 
 
 
-Currently, the spatial information in the GPX file is encoded in latitude, longitude format (more specifically, [WGS 1984](https://en.wikipedia.org/wiki/World_Geodetic_System), a.k.a. [EPSG:4326](http://epsg.io/4326)). The unit of measurement is **decimal degrees**, which can not be trivially transformed into a usual unit of euclidean distance, like we can between for example, meters and feet (see [Haversine Distance](https://en.wikipedia.org/wiki/Haversine_formula#:~:text=The%20haversine%20formula%20determines%20the,and%20angles%20of%20spherical%20triangles.)). Before we calculate the distance between each ping, we need to transform our geogrpahic projection to one which uses meters as a unit of measurement, like [EPSG:3857](http://epsg.io/3857), which is similar to the [Mercator projection](https://www.businessinsider.com/mercator-projection-v-gall-peters-projection-2013-12). 
+Currently, the spatial information in the GPX file is encoded in latitude, longitude format (more specifically, [WGS 1984](https://en.wikipedia.org/wiki/World_Geodetic_System), a.k.a. [EPSG:4326](https://epsg.io/4326)). The unit of measurement is **decimal degrees**, which can not be trivially transformed into a usual unit of euclidean distance, like we can between for example, meters and feet (see [Haversine Distance](https://en.wikipedia.org/wiki/Haversine_formula#:~:text=The%20haversine%20formula%20determines%20the,and%20angles%20of%20spherical%20triangles.)). Before we calculate the distance between each ping, we need to transform our geogrpahic projection to one which uses meters as a unit of measurement, like [EPSG:3857](https://epsg.io/3857), which is similar to the [Mercator projection](https://www.businessinsider.com/mercator-projection-v-gall-peters-projection-2013-12).
 
 
 ```python

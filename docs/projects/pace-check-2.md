@@ -8,14 +8,14 @@ order_index: 2
 
 #### Further analysis of my longest run yet
 
-Hopefully you have already checked out my first project, [Pace Check](http://jwalk.io/projects/pace_check), 
+Hopefully you have already checked out my first project, [Pace Check](/projects/pace-check),
 where I briefly analyzed of one of my runs tracked with the [Strava App](https://www.strava.com/). This time, we are going to analyze my longest run: a half marathon across the Golden Gate Bridge! 
 
 
 
 Completing this run was a long term goal of mine, and a significant personal challenge to overcome. About three and a half years ago I shattered two bones in my left leg necessitating two surgeries. As a result, it is very difficult and painful to train. But that's enough complaining- let's get started!
 
-Instead of downloading my running data like last time, I decided to connect to Strava using the [developer API](http://developers.strava.com/docs/reference/) instead. 
+Instead of downloading my running data like last time, I decided to connect to Strava using the [developer API](https://developers.strava.com/docs/reference/) instead.
 For this project I used the ready-to-go Python client, [stravaio](https://pypi.org/project/stravaio/). 
 Once I created a Strava API application I passed my credentials to the client, which returns my access token (this is secret so I won't be sharing it here).
 Now I can use the client to access my Strava account information, like recent runs.
@@ -519,7 +519,7 @@ longest_run
 
 
 
-It seems that the API gives us a lot more fields than we had when we downloaded the data directly in [Pace Check](http://jwalk.io/projects/pace_check). The big difference is that when we downloaded data directly, it was already in GPX format and had the geospatial information built in.
+It seems that the API gives us a lot more fields than we had when we downloaded the data directly in [Pace Check](/projects/pace-check). The big difference is that when we downloaded data directly, it was already in GPX format and had the geospatial information built in.
 
 The geospatial information is given to us by the API here, but it is not obvious. The [Strava developer docs](https://developers.strava.com/docs/#polylines) explain that lines are encoded using the [Google encoded polyline algorithm](https://developers.google.com/maps/documentation/utilities/polylinealgorithm). 
 
@@ -613,7 +613,7 @@ Fantastic. That is definitely the route I took. You can see that I went across t
 
 The down side with this geospatial information is that we dont have information about each ping, like we did in the last project. I would like to know how metrics like pace and elevation varied through out the run, but `longest_run` only has information about the run as a whole. 
 
-To get the information about each individual ping made while on my run, we have to use the [Streams](http://developers.strava.com/docs/reference/#api-Streams) endpoint of the Strava API. 
+To get the information about each individual ping made while on my run, we have to use the [Streams](https://developers.strava.com/docs/reference/#api-Streams) endpoint of the Strava API.
 
 
 ```python
@@ -838,7 +838,7 @@ run.altitude.diff(1).rolling(10).mean().plot();
 
 The two plots look nearly identitcal, so we are probably correct about what `grade_smooth` is.
 
-Recently I saw that Strava offered an interesting metric to paying users: [Grade Adjusted Pace](https://support.strava.com/hc/en-us/articles/216917157-Strava-Training-Glossary-for-Running#gap).
+Recently I saw that Strava offered an interesting metric to paying users: [Grade Adjusted Pace](https://support.strava.com/en-us/articles/15402097-strava-training-glossary-for-running#h_b9567fafc5).
 
 > "*Grade Adjusted Pace estimates an equivalent pace when running on flat land, allowing the runner to compare hilly and flat runs more easily. Because running uphill requires extra effort, the Grade Adjusted Pace will be faster than the actual pace run. When running downhill, the Grade Adjusted Pace will be slower than the actual pace.*"
 

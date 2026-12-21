@@ -27,7 +27,7 @@ title: projects
         <h6 class="card-subtitle mb-2 text-muted">{{ project.tags | join: ", "}}</h6>
         <p class="card-text">{{ project.description }}</p>
         {% if project.status %}
-        <a href="" class="btn btn-warning disabled">{{project.status}}</a>
+        <span class="btn btn-warning disabled">{{project.status}}</span>
         {% else %}
         <a href="{{project.url | replace: " .html", "" }}" class="btn btn-warning">Open project</a>
         {% endif %}
@@ -53,7 +53,7 @@ title: projects
         <h6 class="card-subtitle mb-2 text-muted">{{ project.tags | join: ", "}}</h6>
         <p class="card-text">{{ project.description }}</p>
         {% if project.status %}
-        <a href="" class="btn btn-warning disabled">{{project.status}}</a>
+        <span class="btn btn-warning disabled">{{project.status}}</span>
         {% else %}
         <a href="{{project.url | replace: " .html", "" }}" class="btn btn-warning">Open project</a>
         {% endif %}

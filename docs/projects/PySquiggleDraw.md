@@ -11,9 +11,9 @@ Vectorizing Bitmap Images with Squiggles
 
 [Github](https://github.com/jacksonrgwalker/PySquiggleDraw)
 
-I recently got my hands on a new toy: the [Axidraw V3](https://www.youtube.com/watch?v=5492ZjivAQ0&ab_channel=EvilMadScientist). A type of *pen plotter*, this machine uses two dimensions of motorized movement to draw whatever it's instructed to. It can be controlled in a number of ways, but usually you pass the digital drawing instructions as an [SVG file](https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Adding_vector_graphics_to_the_Web), which is a common format for [vector graphics](https://en.wikipedia.org/wiki/Vector_graphics) used on the web. 
+I recently got my hands on a new toy: the [Axidraw V3](https://www.youtube.com/watch?v=5492ZjivAQ0&ab_channel=EvilMadScientist). A type of *pen plotter*, this machine uses two dimensions of motorized movement to draw whatever it's instructed to. It can be controlled in a number of ways, but usually you pass the digital drawing instructions as an [SVG file](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Including_vector_graphics_in_HTML), which is a common format for [vector graphics](https://en.wikipedia.org/wiki/Vector_graphics) used on the web.
 
-There are many ways to create art with the pen plotter. One of the most common methods is drawing vectorized bitmap images. This means taking an image with pixel representation- like one taken with a camera- and translating it to a vector representation. Just as there can be inumerable ways to sketch the same picture of a beatuiful beach sunset, there are [many ways to vectorize bitmap images](https://drawingbotv3.readthedocs.io/en/latest/pfms.html).
+There are many ways to create art with the pen plotter. One of the most common methods is drawing vectorized bitmap images. This means taking an image with pixel representation- like one taken with a camera- and translating it to a vector representation. Just as there can be inumerable ways to sketch the same picture of a beatuiful beach sunset, there are [many ways to vectorize bitmap images](https://docs.drawingbotv3.com/en/latest/pfms.html).
 
 I recently implemented one such way to vectorize bitmap images in python, called SquiggleDraw, inspired by a [previous implementation](https://github.com/gwygonik/SquiggleDraw) in a language called [Processing](https://processing.org/). SquiggleDraw turns a bitmap image into many horizontal sinusoidal waves whose amplitude and frequency depend on the images luminance.   
 
@@ -24,7 +24,7 @@ from squiggledraw import SquiggleDrawer
 
 ## First Example
 
-This is a picture of my dog, [Gus](http://jwalk.io/gus), sleeping.
+This is a picture of my dog, [Gus](/gus), sleeping.
 
 <img src="https://github.com/jacksonrgwalker/PySquiggleDraw/blob/main/PySquiggleDraw/gus.jpg?raw=true" alt="gus sleeping Zzzz" width="400"/>
 
@@ -40,7 +40,7 @@ squiggle_drawer.show_image()
 
 
     
-<img src="\assets\img\PySquiggleDraw\PySquiggleDraw_6_0.png" alt="gus sleeping Zzzz" width="400"/>
+<img src="/assets/img/PySquiggleDraw/PySquiggleDraw_6_0.png" alt="gus sleeping Zzzz" width="400"/>
     
 
 
@@ -74,7 +74,7 @@ IPython.display.SVG(data=squiggle_drawer.svgio.getvalue())
 ```
 
 
-<img src="\assets\img\PySquiggleDraw\PySquiggleDraw_10_0.svg" alt="gus sleeping Zzzz" width="800"/>
+<img src="/assets/img/PySquiggleDraw/PySquiggleDraw_10_0.svg" alt="gus sleeping Zzzz" width="800"/>
 
 
 
@@ -114,7 +114,7 @@ IPython.display.SVG(data=squiggle_drawer.svgio.getvalue())
 
 
     
-<img src="\assets\img\PySquiggleDraw\PySquiggleDraw_12_0.svg" alt="fourier" width="800"/>
+<img src="/assets/img/PySquiggleDraw/PySquiggleDraw_12_0.svg" alt="fourier" width="800"/>
     
 
 

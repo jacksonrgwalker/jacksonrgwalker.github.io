@@ -26,7 +26,7 @@ Now, if you have used python before, you probably have already done steps one an
 
 Python is available through many different distributions, but the most common is [Anaconda](https://www.anaconda.com/). Anaconda is a free distribution of python that is available for Windows, Mac, and Linux. The Anaconda distribution is primarily geared for scientific computing, but it can be used for many other purposes. I highly recommend using Anaconda over other distributions.
 
-Anaconda has Commercial, Team, and Enterprise versions, but all you need is the *free* individual edition which you can get [**here**](https://www.anaconda.com/products/individual). Just download the installer and run it. Chances are you can use all of the default install options.
+Anaconda has Commercial, Team, and Enterprise versions, but all you need is the *free* individual edition which you can get [**here**](https://www.anaconda.com/download). Just download the installer and run it. Chances are you can use all of the default install options.
 
 Installing Anaconda will actually install a few more things than just python, but we will get to that later.  
 
@@ -81,7 +81,7 @@ The key takeaways are:
 
 ### Installation
 
-If you have not installed nor used Git before, I recommend that you simply install [Github Desktop](https://docs.github.com/en/desktop/installing-and-configuring-github-desktop/overview/getting-started-with-github-desktop) which will also install Git for you. Github Desktop has a nice interface that makes it easy start using, as opposed to using Git in the command line interface which can be daunting. I also recomend that you take the time to read the [Github documentation](https://docs.github.com/en/get-started) to learn more about Git and hosting services like Github.
+If you have not installed nor used Git before, I recommend that you simply install [Github Desktop](https://docs.github.com/en/desktop/overview/getting-started-with-github-desktop) which will also install Git for you. Github Desktop has a nice interface that makes it easy start using, as opposed to using Git in the command line interface which can be daunting. I also recomend that you take the time to read the [Github documentation](https://docs.github.com/en/get-started) to learn more about Git and hosting services like Github.
 
 ## 4. Clone the Project Repository
 
@@ -90,7 +90,7 @@ For any python projects on my website, you can navigate to it's main repo with t
 
 <img src="{{ BASE_PATH }}/assets/img/how_to_run_my_code/github_link_example.png" alt="github_link_example" class="centered-image"> 
 
-If you are using Github Desktop, then follow the [instructions to clone a repo here](https://docs.github.com/en/desktop/contributing-and-collaborating-using-github-desktop/adding-and-cloning-repositories/cloning-a-repository-from-github-to-github-desktop)
+If you are using Github Desktop, then follow the [instructions to clone a repo here](https://docs.github.com/en/desktop/adding-and-cloning-repositories/cloning-a-repository-from-github-to-github-desktop)
 
 This will copy the code from the repository to your computer. You get to choose where you want to save the code. By default, Github Desktop will save the code in `Users/<username>/Documents/GitHub/<repo_name>`. Changing the code in this directory will not affect the code in the remote repository, unless you commit the changes and push them to the repository from my side. So, feel free to play around with the code all you want. 
 

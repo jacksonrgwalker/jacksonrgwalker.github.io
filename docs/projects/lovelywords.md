@@ -1,4 +1,6 @@
 ---
+is_project: false
+sitemap: false
 tags: ["Gen AI", "Writing", "Archive"]
 layout: default
 description: "An older writing tool for drafting wedding vows."
@@ -9,8 +11,6 @@ status: under construction
 ---
 
 # LovelyWords
-
-[➡︎ Try out LovelyWords! ⬅︎](https://www.lovelywords.co/)
 
 LovelyWords is a writing tool for people who want help getting unstuck on wedding vows.
 
