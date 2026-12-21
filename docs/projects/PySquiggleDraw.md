@@ -3,6 +3,7 @@ tags: ["vectorizing", "pen plotting", "art"]
 description: "Turns bitmap images into sine-wave drawings for pen plotting."
 layout: project
 order_index: 8
+year: 2023
 pinned: true
 ---
 # SquiggleDraw

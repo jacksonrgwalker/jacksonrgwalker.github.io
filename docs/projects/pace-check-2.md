@@ -3,6 +3,7 @@ tags: ["python", "running", "strava", "API", "analysis", "regression", "polyline
 description: "A second pass at analyzing a long run with the Strava API."
 layout: project
 order_index: 2
+year: 2019
 ---
 # Pace Check II
 

@@ -3,6 +3,7 @@ tags: ["monte carlo", "statistics", "simulation"]
 description: "A Monte Carlo estimate of e via a stopping-time construction."
 layout: project
 order_index: 7
+year: 2022
 ---
 # Estimating $$e = 2.71828...$$
 

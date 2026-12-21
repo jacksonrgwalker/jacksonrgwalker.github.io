@@ -23,7 +23,12 @@ title: projects
           </path>
         </svg>
         PINNED</p>
-        <h5 class="card-title">{{ project.title }}</h5>
+        <h5 class="card-title d-flex justify-content-between align-items-baseline">
+          <span>{{ project.title }}</span>
+          {% if project.year %}
+          <small class="text-muted font-weight-normal flex-shrink-0 ml-2">{{ project.year }}</small>
+          {% endif %}
+        </h5>
         <h6 class="card-subtitle mb-2 text-muted">{{ project.tags | join: ", "}}</h6>
         <p class="card-text">{{ project.description }}</p>
         {% if project.status %}
@@ -49,7 +54,12 @@ title: projects
   <div class="col-sm-6 mt-3">
     <div class="card shadow">
       <div class="card-body">
-        <h5 class="card-title">{{ project.title }}</h5>
+        <h5 class="card-title d-flex justify-content-between align-items-baseline">
+          <span>{{ project.title }}</span>
+          {% if project.year %}
+          <small class="text-muted font-weight-normal flex-shrink-0 ml-2">{{ project.year }}</small>
+          {% endif %}
+        </h5>
         <h6 class="card-subtitle mb-2 text-muted">{{ project.tags | join: ", "}}</h6>
         <p class="card-text">{{ project.description }}</p>
         {% if project.status %}

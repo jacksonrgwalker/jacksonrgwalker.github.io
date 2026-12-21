@@ -3,6 +3,7 @@ tags: ["pure python", "simulation", "blackjack"]
 description: "A pure Python blackjack simulator for testing table strategies."
 layout: project
 order_index: 5
+year: 2022
 ---
 
 # Blackjack Simulator
