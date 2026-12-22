@@ -3,7 +3,7 @@ tags: ["how-to", "package-management", "python"]
 description: "Notes on running code from my Python projects."
 layout: project
 order_index: 9
-year: 2023
+project_date: "Mar 2022"
 # status: under construction
 ---
 # How to run my python code 🐍

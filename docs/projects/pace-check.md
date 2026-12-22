@@ -3,7 +3,7 @@ tags: ["python", "running", "strava", "maps", "analysis"]
 description: "Mapping pace and run metrics from a Strava export."
 layout: project
 order_index: 1
-year: 2019
+project_date: "Mar 2020"
 ---
 # Pace Check
 

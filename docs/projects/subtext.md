@@ -4,7 +4,7 @@ layout: default
 description: "A daily word game for two where every word is both a clue and a guess."
 title: "Subtext"
 order_index: 16
-year: 2026
+project_date: "Dec 2026"
 pinned: true
 ---
 

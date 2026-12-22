@@ -3,7 +3,7 @@ tags: ["monte carlo", "pure python", "simulation"]
 description: "Estimating pi with a dart-throwing Monte Carlo simulation."
 layout: project
 order_index: 6
-year: 2022
+project_date: "Feb 2022"
 ---
 # Estimating Pi With Py
 

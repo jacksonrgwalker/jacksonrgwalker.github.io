@@ -4,7 +4,7 @@ layout: default
 description: "A daily puzzle game about putting things in the right order."
 title: "Sorted"
 order_index: 15
-year: 2026
+project_date: "May 2026"
 pinned: true
 ---
 
