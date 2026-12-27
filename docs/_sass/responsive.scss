@@ -1,6 +1,5 @@
 @media (max-width: 68rem) {
   .wrap { width: 91%; }
-  .intro h1 { font-size: 5.65vw; }
   .project-grid { column-gap: 1.25rem; }
   .portfolio .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .portfolio .project-art { aspect-ratio: 2; }
@@ -17,7 +16,7 @@
   }
   .intro {
     padding: 2.5rem 0 2.25rem;
-    h1 { font-size: clamp(2rem, 11vw, 4.4rem); margin-bottom: 1.5rem; }
+    .name { width: 94%; max-width: 27rem; margin-bottom: 1.2rem; }
     p { margin-right: 0; margin-bottom: 1.25rem; max-width: none; }
   }
   .selected { padding-top: 1.5rem; }

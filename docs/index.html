@@ -5,11 +5,9 @@ title: Jackson Walker
 
 <section class="intro">
   <div>
-    <h1>
-      <span class="greeting">Hey, I’m</span>
-      Jackson <span class="marked">Walker<svg viewBox="0 0 250 19" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M3 13C62 1 176-3 244 7c8 1 7 6 1 6C167 8 70 10 6 18c-7 1-8-4-3-5Z"/>
-      </svg></span>.
+    <h1 class="name">
+      <span class="sr-only">Jackson Walker</span>
+      {% include walking-name.svg %}
     </h1>
     <p>I build AI tools for credit analysts at Moody’s. In my spare time, I make puzzle games and teach a <a href="/projects/PySquiggleDraw">pen&nbsp;plotter</a> to draw my dog.</p>
     <div class="actions">
@@ -19,6 +17,7 @@ title: Jackson Walker
   </div>
   <img class="coast" src="/assets/img/coast.webp" width="1296" height="864" fetchpriority="high" alt="A man and his dog walk a bluff trail above the Pacific.">
 </section>
+<script defer src="/assets/js/walking-name.js"></script>
 
 <section class="selected" id="projects" aria-labelledby="selected-title">
   <div class="section-heading">
