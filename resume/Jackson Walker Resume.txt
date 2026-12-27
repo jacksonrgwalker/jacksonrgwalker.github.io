@@ -1,16 +1,16 @@
 Jackson Walker
-AI Engineer | Context Engineering and LLM Applications
+AI Engineer | Multi-Agent Systems and LLM Applications
 jacksonwalker@berkeley.edu | (858) 525-1412 | jwalk.io | linkedin.com/in/jacksonrgwalker | github.com/jacksonrgwalker
 
 EXPERIENCE
 
 Moody's Analytics | Oct 2023 - Present
 Associate Director, Data Science (AI Engineering) | Promoted from Assistant Director in July 2025
-- Founding engineer and technical lead for Report Intelligence, Moody's AI reporting application. Lead system design and help set product priorities.
-- Built the AI system behind Moody's Credit Memo, then generalized it so credit, risk, compliance and data management teams could define their own reports.
-- Co-designed the template specification and built Concierge, an agent that uses tools to gather data, run analyses and write reports in a consistent format.
-- Developed a reusable chat interface for Scribe, an agent that analyzes data on demand, helps users write valid templates and calls Concierge to generate reports.
-- Designed how agents select source documents and verify the financial figures in each draft.
+- Founding engineer and technical lead for Report Intelligence, the multi-agent platform that powers Moody's Credit Memo. Lead system design and help set product priorities.
+- Rebuilt the pipeline behind Automated Credit Memo as a set of modular agents. Clients use them in Report Intelligence, and other Moody's teams embed them in their own products.
+- Designed the report template system and wrote its specification. Built the reporting agent that retrieves data, runs analyses and fills each template in the requested format.
+- Built a chat agent that analyzes data, drafts valid templates and calls the reporting agent to run them.
+- Test for regressions before model upgrades using deterministic checks on expected report content and LLM judges that compare drafts and score them against rubrics.
 
 National Funding | Feb 2022 - Mar 2023
 Data Scientist II | Promoted from Data Scientist I in September 2022
@@ -19,23 +19,23 @@ Data Scientist II | Promoted from Data Scientist I in September 2022
 
 Webster Pacific | Jul 2019 - Feb 2022
 Data Manager | Previously Associate Consultant
-- Managed three analysts and built tools to analyze mobile location data for 10+ client projects.
+- Led three analysts on data science consulting projects in forecasting, marketing and retail analytics.
 
 SELECTED AI PROJECTS
 
 knewit | knewit.jwalk.io
-Combined exact matches, caching and OpenAI's Decisions API to grade free-text trivia answers. In a benchmark of 80 labeled cases, the new grader cut median model latency from 946 ms to 116 ms.
+Built a daily history quiz that lets players answer in their own words. In a test of 80 labeled answers, switching AI graders cut median model latency from 946 ms to 116 ms.
 
 Subtext | subtext.jwalk.io
-Built an AI teammate for a cooperative word game and evaluated three models. The chosen model matched the baseline's 36 wins in 36 simulated games at 54% lower estimated cost per game.
+Built a cooperative word game where each guess doubles as a clue. Chose a model for the AI teammate that matched the baseline's 36 wins in 36 simulated games at 54% lower estimated cost per game.
 
 Sorted | sorted.jwalk.io
-Built a pipeline that turns web research into three daily ordering puzzles. An LLM proposes items and sources. Python code sorts the items and rejects ties, duplicates and missing source links.
+Created a game where players sort five items in each of three daily puzzles. An LLM researches the items. Python computes the correct order and rejects ties, duplicates and missing sources.
 
 TECHNICAL SKILLS
-AI engineering | Tool calling, structured outputs, LLM evaluation, LangChain, OpenAI API
+AI systems | Context engineering, agentic retrieval, multi-agent orchestration, LLM evaluation
 Development | Python, SQL, TypeScript, FastAPI, React, PostgreSQL, PySpark, Docker, AWS
 
 EDUCATION
 Master of Financial Engineering | UC Berkeley, Haas School of Business | Top 5% | Mar 2024
-B.S. in Financial Mathematics and Statistics | UC Santa Barbara | High Honors | Jun 2019
+B.S. in Financial Mathematics and Statistics | UC Santa Barbara | Regents Scholar, High Honors | Jun 2019
