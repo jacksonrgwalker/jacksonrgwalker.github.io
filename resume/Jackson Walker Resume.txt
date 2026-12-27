@@ -1,39 +1,40 @@
 Jackson Walker
-AI Engineer | Multi-Agent Systems and LLM Applications
+AI Engineer | Agentic Systems
 jacksonwalker@berkeley.edu | (858) 525-1412 | jwalk.io | linkedin.com/in/jacksonrgwalker | github.com/jacksonrgwalker
 
 EXPERIENCE
 
-Moody's Analytics | Oct 2023 - Present
+Moody's Analytics | Financial data and risk management software | Oct 2023 - Present
 Associate Director, Data Science (AI Engineering) | Promoted from Assistant Director in July 2025
-- Founding engineer and technical lead for Report Intelligence, the multi-agent platform that powers Moody's Credit Memo. Lead system design and help set product priorities.
-- Rebuilt the pipeline behind Automated Credit Memo as a set of modular agents. Clients use them in Report Intelligence, and other Moody's teams embed them in their own products.
-- Designed the report template system and wrote its specification. Built the reporting agent that retrieves data, runs analyses and fills each template in the requested format.
-- Built a chat agent that analyzes data, drafts valid templates and calls the reporting agent to run them.
-- Test for regressions before model upgrades using deterministic checks on expected report content and LLM judges that compare drafts and score them against rubrics.
+- Serve as founding engineer and technical lead for Report Intelligence, shaping the design and product roadmap of the AI reporting platform that powers Moody's Credit Memo.
+- Report Intelligence pairs a chat agent with a second agent that writes reports in the background.
+- Built the chat agent so analysts can explore data, describe a report in plain English and save those instructions as a reusable template.
+- Authored the template specification and built the background agent that follows each template to retrieve data, run analyses and format the report.
+- Made both agents available directly to clients and as reusable components in other Moody's products.
+- Test model upgrades for regressions using deterministic checks on report content and LLM judges that compare drafts and score them against rubrics.
 
-National Funding | Feb 2022 - Mar 2023
+National Funding | Small business loans and equipment financing | Feb 2022 - Mar 2023
 Data Scientist II | Promoted from Data Scientist I in September 2022
 - Cut batch processing time in half by rebuilding data pipelines with Python, SQL and AWS.
 - Improved lead scoring for 35M+ prospects a month, guiding a $10M+ annual marketing budget.
 
-Webster Pacific | Jul 2019 - Feb 2022
-Data Manager | Previously Associate Consultant
-- Led three analysts on data science consulting projects in forecasting, marketing and retail analytics.
+Webster Pacific | Business strategy and data analytics | Jul 2019 - Feb 2022
+Data Manager | Promoted in August 2021
+- Led three analysts in forecasting demand, optimizing marketing spend and measuring store traffic.
 
 SELECTED AI PROJECTS
 
-knewit | knewit.jwalk.io
-Built a daily history quiz that lets players answer in their own words. In a test of 80 labeled answers, switching AI graders cut median model latency from 946 ms to 116 ms.
+knewit | Daily history quiz with free-text answers | knewit.jwalk.io
+Cut median model latency from 946 ms to 116 ms in a test of two AI graders on 80 labeled answers.
 
-Subtext | subtext.jwalk.io
-Built a cooperative word game where each guess doubles as a clue. Chose a model for the AI teammate that matched the baseline's 36 wins in 36 simulated games at 54% lower estimated cost per game.
+Subtext | Cooperative word game where each guess is also a clue | subtext.jwalk.io
+Evaluated three models for the AI teammate and chose one that won all 36 simulated games, matching the previous model at 54% lower estimated cost per game.
 
-Sorted | sorted.jwalk.io
-Created a game where players sort five items in each of three daily puzzles. An LLM researches the items. Python computes the correct order and rejects ties, duplicates and missing sources.
+Sorted | Three daily puzzles where players put five items in order | sorted.jwalk.io
+Built a pipeline that uses an LLM to research puzzle topics and Python to sort the items and reject ties, duplicates and missing sources.
 
 TECHNICAL SKILLS
-AI systems | Context engineering, agentic retrieval, multi-agent orchestration, LLM evaluation
+AI systems | Context engineering, agentic retrieval, document parsing, evaluations, tool calling, structured outputs
 Development | Python, SQL, TypeScript, FastAPI, React, PostgreSQL, PySpark, Docker, AWS
 
 EDUCATION
