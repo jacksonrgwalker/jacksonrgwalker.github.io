@@ -1,14 +1,15 @@
 ---
 layout: default
-title: gus!
+title: Gus
+description: A photo album of my dog, Gus.
 ---
-<div class="card-columns mt-4 fadein">
-
-{% for image in site.static_files %}
-    {% if image.path contains 'img/gus' %}
-        <div class="card border shadow fadein">
-            <img src="{{site.baseurl}}{{image.path}}" class="card-img-top" alt="...">
-          </div>
-    {% endif %}
-{% endfor %}
+<section class="album">
+  <h1>Gus</h1>
+  <div class="gallery">
+    {% for image in site.static_files %}
+      {% if image.path contains 'img/gus' %}
+      <img src="{{ image.path | replace: ' ', '%20' }}" loading="lazy" alt="Gus">
+      {% endif %}
+    {% endfor %}
   </div>
+</section>

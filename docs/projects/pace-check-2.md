@@ -1,6 +1,6 @@
 ---
 tags: ["python", "running", "strava", "API", "analysis", "regression", "polylines"]
-description: "A second pass at analyzing a long run with the Strava API."
+description: "How much did the hills slow me down on a half marathon across the Golden Gate Bridge?"
 layout: project
 order_index: 2
 project_date: "Jun 2020"

@@ -1,8 +1,9 @@
 ---
 tags: ["monte carlo", "statistics", "simulation"]
-description: "A Monte Carlo estimate of e via a stopping-time construction."
+description: "Add random numbers drawn uniformly from 0 to 1 until the sum exceeds 1. Why does it take about 2.718 draws?"
 layout: project
 order_index: 7
+title: Estimating Euler’s number
 project_date: "Feb 2022"
 ---
 # Estimating $$e = 2.71828...$$

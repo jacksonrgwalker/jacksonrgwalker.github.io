@@ -1,4 +1,10 @@
 ---
 ---
+%vertical-rhythm { margin-bottom: 1.5rem; }
+@import "minima/syntax-highlighting";
 @import "main";
-@import "minima";
+
+.project-content {
+  max-width: 50rem;
+  margin: auto;
+}

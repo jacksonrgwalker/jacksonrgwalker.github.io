@@ -15,6 +15,7 @@ class CanvasDrawing {
 
         canvas.addEventListener('touchstart', this.beginPath)
         window.addEventListener('touchend', this.endPath)
+        window.addEventListener('touchcancel', this.endPath)
 
         let prevDefault = (event) => { event.preventDefault() }
         let preventDefaultEvent = ['touchstart','touchmove', 'touchend', 'touchcancel', 'mousedown']
@@ -44,11 +45,17 @@ class CanvasDrawing {
     }
 
     addPathNodeFromEvent = (event) => {
-        this.addPathNode(event.pageX, event.pageY)
+        const point = event.touches ? event.touches[0] : event
+        this.addPathNode(point.clientX, point.clientY)
     }
 
     adjustPathNodeForOffset = (x, y) => {
-        return [x - this.canvasOffset.left, y - this.canvasOffset.top]
+        // Map the displayed canvas back to its original drawing resolution.
+        const rect = this.canvasOffset
+        return [
+            (x - rect.left - this.canvas.clientLeft) * this.canvas.width / this.canvas.clientWidth,
+            (y - rect.top - this.canvas.clientTop) * this.canvas.height / this.canvas.clientHeight
+        ]
     }
 
     drawPath = (path) => {

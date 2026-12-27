@@ -1,101 +1,27 @@
 ---
 layout: default
-title: about
+title: About
+description: I'm Jackson Walker, a data scientist at Moody’s. I work on AI agents, make daily games, and draw with a pen plotter.
 ---
 
-<div class="card-columns mt-4 fadein">
-  <div class="card border shadow">
-    <div class="card-body">
-      <h5 class="card-title">Jackson Walker</h5>
-      <p class="card-text">
-        I studied
-        <a href="https://www.ucsb.edu/" class="text-secondary">UCSB</a> with a
-        BS in Financial Mathematics and Statistics, then later finished the
-        <a href="https://mfe.haas.berkeley.edu/" class="text-secondary"
-          >Master of Financial Engineering</a
-        >
-        at
-        <a href="https://haas.berkeley.edu/" class="text-secondary"
-          >Berkeley Haas School of Business</a
-        >.<br /><br />
-
-        I work on context engineering and agentic LLM systems. The interesting
-        part is usually less about the model and more about the surrounding
-        system: retrieval, controls, evaluation, and getting the thing to behave
-        in production.<br /><br />
-
-        Outside of work I build small tools, analytical projects, and whatever
-        else seems worth understanding from the inside. Most of what ends up
-        here is some combination of stats, scraping, simulations, and web apps.
-        This site is mostly a notebook with better navigation.<br /><br />
-      </p>
-      <p class="card-text text-center">
-        <a
-          class="badge badge-info"
-          href="{{site.data.redirect_reference[0].resume}}"
-          target="_blank"
-          >Resume</a
-        >
-        |
-        <a
-          class="badge badge-info"
-          href="{{site.data.redirect_reference[0].linkedin}}"
-          target="_blank"
-          >LinkedIn</a
-        >
-        <br />
-        <a
-          class="badge badge-info"
-          href="{{site.data.redirect_reference[0].github}}"
-          target="_blank"
-          >Github</a
-        >
-        <!--
-        |
-        <a
-          class="badge badge-info"
-          href="{{site.data.redirect_reference[0].kaggle}}"
-          target="_blank"
-          >kaggle</a
-        >
-        |
-        <a
-          class="badge badge-info"
-          href="{{site.data.redirect_reference[0].hackerrank}}"
-          target="_blank"
-          >hackerrank</a
-        >
-        -->
-      </p>
+<section class="about">
+  <div>
+    <h1>About me</h1>
+    <p>I’m Jackson Walker, a data scientist at Moody’s. I build AI agents that help credit analysts draft and edit reports.</p>
+    <p>Most of that work is context engineering. Take a credit memo, for example. Which documents should the agent read? What can it leave out? How do we know it used the right numbers in the final draft?</p>
+    <p>I studied financial mathematics and statistics at
+      <a href="https://www.ucsb.edu/">UC Santa Barbara</a> and earned a
+      <a href="https://mfe.haas.berkeley.edu/">Master of Financial Engineering</a>
+      at <a href="https://haas.berkeley.edu/">Berkeley Haas</a>.</p>
+    <p>After running a half marathon across the Golden Gate Bridge, I used my Strava data to <a href="/projects/pace-check-2">see how the hills affected my pace</a>. When I got a pen plotter, I wrote <a href="/projects/PySquiggleDraw">SquiggleDraw</a> to draw <a href="/gus">my dog, Gus</a>, with nothing but sine waves.</p>
+    <div class="actions">
+      <a class="button" href="{{ site.data.redirect_reference[0].resume }}" target="_blank" rel="noopener">View resume {% include arrow.html direction="diagonal" %}</a>
+      {% include social-links.html %}
     </div>
   </div>
-
-  <div class="card border shadow fadein">
-    <img
-      src="assets/img/about_me/henley.png"
-      class="card-img-top"
-      alt="UCSB henley"
-      title="My Alma Mater"
-    />
+  <div class="photos">
+    <img src="/assets/img/about_me/jackson.jpeg" alt="Jackson Walker">
+    <img src="/assets/img/about_me/henley.png" alt="Henley Gate at UC Santa Barbara">
+    <a href="/gus"><img src="/assets/img/gus/gus%20(18).JPG" alt="More photos of Gus"></a>
   </div>
-
-  <div class="card border shadow fadein">
-    <img
-      src="assets/img/about_me/jackson.jpeg"
-      class="card-img-top"
-      alt="Jackson Walker"
-      title="This is me"
-    />
-  </div>
-
-  <div class="card border shadow fadein">
-    <a href="/gus">
-      <img
-        src="assets/img/gus/gus (18).JPG"
-        class="card-img-top"
-        alt="Gus"
-        title="My dog, Gus"
-      />
-    </a>
-  </div>
-</div>
+</section>

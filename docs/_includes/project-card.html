@@ -1,0 +1,12 @@
+<article class="project-card">
+  <a href="{{ project.url }}" class="project-link">
+    {% if project.art %}
+      {% include project-art.html art=project.art %}
+    {% endif %}
+    <h3>{{ project.title }} {% include arrow.html direction="diagonal" %}</h3>
+  </a>
+  <p>{{ project.description }}</p>
+  {% if page.url != '/' %}
+    <div class="project-meta">{{ project.project_date }} &middot; {{ project.tags | join: ", " }}</div>
+  {% endif %}
+</article>

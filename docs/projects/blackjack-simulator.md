@@ -1,6 +1,6 @@
 ---
 tags: ["pure python", "simulation", "blackjack"]
-description: "A pure Python blackjack simulator for testing table strategies."
+description: "What happens if you hit on 17? Compare blackjack strategies over thousands of simulated hands."
 layout: project
 order_index: 5
 project_date: "Mar 2021"

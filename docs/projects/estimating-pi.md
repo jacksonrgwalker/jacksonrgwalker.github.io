@@ -1,6 +1,6 @@
 ---
 tags: ["monte carlo", "pure python", "simulation"]
-description: "Estimating pi with a dart-throwing Monte Carlo simulation."
+description: "Throw virtual darts at a square, count the ones that land inside a circle, and estimate π."
 layout: project
 order_index: 6
 project_date: "Feb 2022"

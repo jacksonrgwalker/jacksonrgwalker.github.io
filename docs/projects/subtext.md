@@ -1,19 +1,17 @@
 ---
 tags: ["Puzzles", "Word Games"]
-layout: default
-description: "A daily word game for two where every word is both a clue and a guess."
+layout: game
+art: subtext
+play_url: https://subtext.jwalk.io/
+description: "A word game for two. Every guess you make is also a clue for your partner."
 title: "Subtext"
 order_index: 16
 project_date: "Dec 2026"
 pinned: true
 ---
 
-# Subtext
+You and a friend each have a secret word. Take turns sending a single word that doubles as a guess at theirs and a clue to yours.
 
-[Play Subtext](https://subtext.jwalk.io/)
+Each guess replaces your last one. To win, you both have to be right at the same time, before you run out of turns.
 
-In **Subtext**, you and a friend each get a secret word. You take turns sending one word at a time, trying to guess your friend's word while giving them a clue about yours.
-
-Each new guess replaces your last one. To win, both of your latest guesses have to be right at the same time, before you run out of turns.
-
-You can also practice with Robin, an AI teammate.
+Playing solo? Try a round with Robin, your AI teammate.

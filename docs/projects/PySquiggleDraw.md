@@ -1,33 +1,29 @@
 ---
 tags: ["vectorizing", "pen plotting", "art"]
-description: "Turns bitmap images into sine-wave drawings for pen plotting."
+description: "A Python tool that turns photos into waves a pen plotter can draw."
 layout: project
 order_index: 8
 project_date: "Feb 2022"
 pinned: true
+art: squiggledraw
 ---
 # SquiggleDraw
 
-Vectorizing Bitmap Images with Squiggles
+My [AxiDraw V3](https://www.youtube.com/watch?v=5492ZjivAQ0&ab_channel=EvilMadScientist) can move a pen across a sheet of paper. A photo of my dog, Gus, is a grid of pixels. How do I turn one into a set of lines the other can draw?
 
-[Github](https://github.com/jacksonrgwalker/PySquiggleDraw)
+There are [lots of ways](https://docs.drawingbotv3.com/en/latest/pfms.html) to turn a photo into [vector graphics](https://en.wikipedia.org/wiki/Vector_graphics). I went with sine waves. Each row of pixels becomes a single line. In darker areas, the pen makes taller, tighter squiggles, so more ink ends up on the page.
 
-I recently got my hands on a new toy: the [Axidraw V3](https://www.youtube.com/watch?v=5492ZjivAQ0&ab_channel=EvilMadScientist). A type of *pen plotter*, this machine uses two dimensions of motorized movement to draw whatever it's instructed to. It can be controlled in a number of ways, but usually you pass the digital drawing instructions as an [SVG file](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Including_vector_graphics_in_HTML), which is a common format for [vector graphics](https://en.wikipedia.org/wiki/Vector_graphics) used on the web.
-
-There are many ways to create art with the pen plotter. One of the most common methods is drawing vectorized bitmap images. This means taking an image with pixel representation- like one taken with a camera- and translating it to a vector representation. Just as there can be inumerable ways to sketch the same picture of a beatuiful beach sunset, there are [many ways to vectorize bitmap images](https://docs.drawingbotv3.com/en/latest/pfms.html).
-
-I recently implemented one such way to vectorize bitmap images in python, called SquiggleDraw, inspired by a [previous implementation](https://github.com/gwygonik/SquiggleDraw) in a language called [Processing](https://processing.org/). SquiggleDraw turns a bitmap image into many horizontal sinusoidal waves whose amplitude and frequency depend on the images luminance.   
-
+I wrote [SquiggleDraw in Python](https://github.com/jacksonrgwalker/PySquiggleDraw), inspired by [an earlier version](https://github.com/gwygonik/SquiggleDraw) written in [Processing](https://processing.org/). It saves the lines as an [SVG file](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Including_vector_graphics_in_HTML) that I can send to the plotter.
 
 ```python
 from squiggledraw import SquiggleDrawer
 ```
 
-## First Example
+## A sleeping dog
 
-This is a picture of my dog, [Gus](/gus), sleeping.
+Here’s the photo of [Gus](/gus) I started with.
 
-<img src="https://github.com/jacksonrgwalker/PySquiggleDraw/blob/main/PySquiggleDraw/gus.jpg?raw=true" alt="gus sleeping Zzzz" width="400"/>
+<img src="https://github.com/jacksonrgwalker/PySquiggleDraw/blob/main/PySquiggleDraw/gus.jpg?raw=true" alt="Gus asleep with his head on a pillow" width="400"/>
 
 
 We can use the SquiggleDrawer object to prepare the image before we convert it to vector graphics. Usually, it helps to increase the contrast and downsample the image, as each row of pixels will be turned into a single drawn line, and you don't want *too many* lines.  
@@ -41,11 +37,11 @@ squiggle_drawer.show_image()
 
 
     
-<img src="/assets/img/PySquiggleDraw/PySquiggleDraw_6_0.png" alt="gus sleeping Zzzz" width="400"/>
+<img src="/assets/img/PySquiggleDraw/PySquiggleDraw_6_0.png" alt="Downsampled grayscale photo of Gus" width="400"/>
     
 
 
-Now we can calculcate and render the *squiggles*. The paramters change how to squiggles are generated, and are described in the docstring.
+Now we can calculate and render the squiggles. The docstring explains how each parameter changes the drawing.
 
 
 ```python
@@ -75,15 +71,15 @@ IPython.display.SVG(data=squiggle_drawer.svgio.getvalue())
 ```
 
 
-<img src="/assets/img/PySquiggleDraw/PySquiggleDraw_10_0.svg" alt="gus sleeping Zzzz" width="800"/>
+<img src="/assets/img/PySquiggleDraw/PySquiggleDraw_10_0.svg" loading="lazy" alt="Portrait of Gus drawn with horizontal waves" width="800"/>
 
 
 
 
 
-## Another Example
+## A portrait of Fourier
 
-<img src="https://github.com/jacksonrgwalker/PySquiggleDraw/blob/main/PySquiggleDraw/fourier.jpg?raw=true" alt="fourier" style="width: 400px;"/>
+<img src="https://github.com/jacksonrgwalker/PySquiggleDraw/blob/main/PySquiggleDraw/fourier.jpg?raw=true" loading="lazy" alt="Portrait of Joseph Fourier" style="width: 400px;"/>
 
 
 ```python
@@ -115,7 +111,7 @@ IPython.display.SVG(data=squiggle_drawer.svgio.getvalue())
 
 
     
-<img src="/assets/img/PySquiggleDraw/PySquiggleDraw_12_0.svg" alt="fourier" width="800"/>
+<img src="/assets/img/PySquiggleDraw/PySquiggleDraw_12_0.svg" loading="lazy" alt="Portrait of Joseph Fourier" width="800"/>
     
 
 
@@ -127,7 +123,7 @@ squiggle_drawer.save_squiggle_image(fname='fourier_squiggled.svg')
 
 ### Optimizing
 
-I recomend you use an SVG optimizer like [scour](https://github.com/scour-project/scour) if you are going to use the files in a web application. This will reduce the file size and improve the rendering of the vector graphics.
+All those squiggles add up. For the web, I use [Scour](https://github.com/scour-project/scour) to reduce the SVG file size.
 
 
 ```python
@@ -139,7 +135,7 @@ I recomend you use an SVG optimizer like [scour](https://github.com/scour-projec
 
 ### Pen Plotting
 
-Heres that image after drawn with the pen plotter
+Here’s the same portrait in ink.
 
-<img src="https://github.com/jacksonrgwalker/PySquiggleDraw/blob/main/PySquiggleDraw/fourier_drawn.jpg?raw=true" alt="fourier_drawn" style="width: 600px;"/>
+<img src="https://github.com/jacksonrgwalker/PySquiggleDraw/blob/main/PySquiggleDraw/fourier_drawn.jpg?raw=true" loading="lazy" alt="Finished pen plot of Fourier" style="width: 600px;"/>
 

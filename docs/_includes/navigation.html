@@ -1,24 +1,16 @@
-<nav id="header" class="navbar navbar-expand-lg navbar-light bg-light text-monospace font-weight-bold shadow-sm">
-    <a class="navbar-brand" href="/">
-        <img
-          id="logo"
-          class="d-inline-block align-top"
-          src="/assets/img/logo/jwalk_logo_animation_f1.svg"
-          alt="J Walk logo"
-          width="40"
-          height="40"
-        >
+<header class="site-header">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="/" aria-label="jwalk.io home">
+      <img id="logo" src="/assets/img/logo/jwalk_logo_animation_f1.svg" alt="" width="42" height="42">
+      jwalk.io
     </a>
 
-    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-        <div class="navbar-nav">
-          {% for item in site.data.navigation %}
-          {% assign current_url_pretty = page.url | replace: ".html", "" %}
-          <a class="nav-item nav-link ml-3 {% if current_url_pretty == item.link %} active rounded badge-warning navbar-fixed-top {% endif %}" href="{{ item.link }}" >{{ item.name }}</a>
-          {% endfor %}
-        </div>
-   </div>
+    {% assign current_url = page.url | remove: ".html" %}
+    {% for item in site.data.navigation %}
+      <a href="{{ item.link }}"{% if current_url == item.link %} aria-current="page"{% elsif page.is_project and item.link == '/projects' %} aria-current="location"{% endif %}>{{ item.name }}</a>
+    {% endfor %}
+    <a class="resume-link" href="{{ site.data.redirect_reference[0].resume }}" target="_blank" rel="noopener">
+      Resume {% include arrow.html direction="diagonal" %}
+    </a>
   </nav>
+</header>

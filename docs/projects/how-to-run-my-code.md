@@ -1,12 +1,12 @@
 ---
 tags: ["how-to", "package-management", "python"]
-description: "Notes on running code from my Python projects."
+description: "A walkthrough from installing Python to running your first notebook."
 layout: project
 order_index: 9
 project_date: "Mar 2022"
 # status: under construction
 ---
-# How to run my python code 🐍
+# How to run my Python code
 
 It recently ocurred to me that it's not obvious how to run code for the projects I post here on your own computer. If you don't already know, **all of the associated code for projects I post to this website are completely open to the public- in fact, the source code for this website is, too**. This website was built with [GitHub Pages](https://pages.github.com/), so the all of the assets and code are in this [GitHub repo](https://github.com/jacksonrgwalker/jacksonrgwalker.github.io/tree/gh-pages) (I had originally built the site with Python/[Flask](https://flask.palletsprojects.com/) but I was tired of paying for AWS hosting fees). 
 

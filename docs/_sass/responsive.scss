@@ -1,0 +1,72 @@
+@media (max-width: 68rem) {
+  .wrap { width: 91%; }
+  .intro h1 { font-size: 5.65vw; }
+  .project-grid { column-gap: 1.25rem; }
+  .portfolio .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .portfolio .project-art { aspect-ratio: 2; }
+  .about, .contact, .game { gap: 5%; }
+}
+
+@media (max-width: 52rem) {
+  .site-header nav { min-height: 4.5rem; }
+  .intro, .about, .contact, .game {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2rem;
+    max-width: 35rem;
+    margin: auto;
+  }
+  .intro {
+    padding: 2.5rem 0 2.25rem;
+    h1 { font-size: clamp(2rem, 11vw, 4.4rem); margin-bottom: 1.5rem; }
+    p { margin-right: 0; margin-bottom: 1.25rem; max-width: none; }
+  }
+  .selected { padding-top: 1.5rem; }
+  .section-heading { margin-bottom: 1.125rem; }
+  .project-card h3 { font-size: 1.25rem; }
+  .project-art { aspect-ratio: 1.6; margin-bottom: 1rem; }
+  .gallery { columns: 2; }
+  .contact > img { margin: 0 auto; max-width: 18rem; }
+  .contact .email { font-size: clamp(1rem, 5.8vw, 1.65rem); }
+}
+
+@media (max-width: 40rem) {
+  .wrap { width: 89%; }
+  .site-header {
+    nav { gap: 4.5vw; font-size: .925rem; min-height: 4.25rem; }
+    .brand { font-size: 1.2rem; gap: .25rem; }
+    .resume-link { display: none; }
+  }
+  #logo { width: 2.1rem; }
+  .site-footer {
+    flex-direction: column-reverse;
+    gap: .5rem;
+    padding: 1.125rem 0 1.75rem;
+    font-size: .875rem;
+    nav { gap: 5vw; }
+    .footer-resume { display: inline-flex; }
+  }
+  .actions { gap: .85rem; }
+  .button { padding: .8rem 1rem; font-size: .95rem; gap: .5rem; }
+  .social-links a { width: 2.6rem; }
+  .social-links svg { width: 1.35rem; height: 1.35rem; }
+  .section-heading {
+    gap: .25rem;
+    h2 { font-size: clamp(1.2rem, 5.9vw, 1.8rem); }
+    .text-link { font-size: .875rem; gap: .25em; }
+  }
+  .project-grid, .portfolio .project-grid { grid-template-columns: 1fr; }
+  .project-art, .portfolio .project-art { aspect-ratio: 2; }
+  .project-card h3 { font-size: 1.45rem; }
+  .archive {
+    article { grid-template-columns: 1fr auto; }
+    span.project-meta { grid-column: 1 / -1; margin-bottom: .55rem; font-size: .9rem; }
+  }
+  .gallery { columns: 1; }
+}
+
+@media (max-width: 23rem) {
+  .site-header nav { gap: 3vw; font-size: .85rem; }
+  .actions { gap: .4rem; }
+  .social-links a { width: 2.4rem; }
+  .section-heading .text-link { font-size: .8rem; }
+}

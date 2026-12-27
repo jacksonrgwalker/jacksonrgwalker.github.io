@@ -1,6 +1,6 @@
-- name: projects
+- name: Projects
   link: /projects
-- name: about
+- name: About
   link: /about_me
-- name: contact
+- name: Contact
   link: /contact

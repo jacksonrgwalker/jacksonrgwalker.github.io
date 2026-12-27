@@ -57,8 +57,8 @@ let grid = initRandomGrid(nrows = boardSize, ncols = boardSize);
 drawBoard(grid);
 let interval = setInterval(updateBoard, currentSpeed);
 
-$('#infoModal').on('hide.bs.modal', pauseOff)
-$('#infoModal').on('show.bs.modal', pauseOn)
+document.getElementById('infoModal').addEventListener('hide.bs.modal', pauseOff)
+document.getElementById('infoModal').addEventListener('show.bs.modal', pauseOn)
 
 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

@@ -1,64 +1,34 @@
 ---
 layout: default
-title: home
+title: Jackson Walker
 ---
 
-<style type="text/css">
-  .home-hero {
-    padding: 3.5rem 0 2rem;
-  }
-
-  .home-title {
-    letter-spacing: -0.04em;
-    line-height: 0.95;
-  }
-
-  .home-kicker {
-    font-size: 0.8rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-  }
-
-  .home-card {
-    height: 100%;
-    border: 1px solid rgba(255, 193, 7, 0.35);
-  }
-
-  .home-links .btn {
-    min-width: 140px;
-  }
-</style>
-
-<section class="home-hero fadein">
-  <div class="row align-items-end">
-    <div class="col-lg-8">
-      <p class="home-kicker text-muted mb-3">Jackson Walker</p>
-      <h1 class="display-2 font-weight-bolder text-warning home-title mb-4">
-        Projects, notes, and some leftovers.
-      </h1>
-      <p class="lead text-muted mb-3">
-        I work on context engineering and agentic LLM systems.
-      </p>
-      <div class="home-links d-flex flex-wrap">
-        <a class="btn btn-warning mr-2 mb-2" href="/projects">View projects</a>
-        <a class="btn btn-outline-warning mr-2 mb-2" href="/about_me">About</a>
-        <a class="btn btn-outline-warning mb-2" href="/contact">Contact</a>
-      </div>
+<section class="intro">
+  <div>
+    <h1>
+      <span class="greeting">Hey, I’m</span>
+      Jackson <span class="marked">Walker<svg viewBox="0 0 250 19" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M3 13C62 1 176-3 244 7c8 1 7 6 1 6C167 8 70 10 6 18c-7 1-8-4-3-5Z"/>
+      </svg></span>.
+    </h1>
+    <p>I build AI tools for credit analysts at Moody’s. In my spare time, I make puzzle games and teach a <a href="/projects/PySquiggleDraw">pen&nbsp;plotter</a> to draw my dog.</p>
+    <div class="actions">
+      <a class="button" href="#projects">View projects {% include arrow.html direction="down" %}</a>
+      {% include social-links.html %}
     </div>
-    <div class="col-lg-4 mt-4 mt-lg-0">
-      <div class="card shadow-sm home-card">
-        <div class="card-body">
-          <p class="text-muted small mb-2">Current work</p>
-          <p class="mb-2">
-            LLM systems are only interesting once they have to operate inside
-            real workflows.
-          </p>
-          <p class="text-muted mb-0">
-            Most of my attention goes to retrieval, orchestration, evaluation,
-            controls, and the parts that make the model usable.
-          </p>
-        </div>
-      </div>
-    </div>
+  </div>
+  <img class="coast" src="/assets/img/coast.webp" width="1296" height="864" fetchpriority="high" alt="A man and his dog walk a bluff trail above the Pacific.">
+</section>
+
+<section class="selected" id="projects" aria-labelledby="selected-title">
+  <div class="section-heading">
+    <h2 id="selected-title">Selected projects</h2>
+    <a class="text-link" href="/projects">All projects {% include arrow.html %}</a>
+  </div>
+  {% assign featured = site.pages | where: "is_project", true | where: "pinned", true | sort: "order_index" | reverse %}
+  <div class="project-grid">
+    {% for project in featured limit:3 %}
+      {% include project-card.html %}
+    {% endfor %}
   </div>
 </section>

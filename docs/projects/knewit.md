@@ -1,15 +1,15 @@
 ---
 tags: ["Gen AI", "Trivia", "History"]
-layout: default
-description: "A daily history trivia game generated from archival events."
+layout: game
+art: knewit
+play_url: https://knewit.jwalk.io/
+description: "A daily trivia quiz about what happened on this day in history."
 title: "knewit"
 order_index: 14
 project_date: "Nov 2024"
 pinned: true
 ---
 
-# knewit
+How much do you know about today’s date? Race the clock to answer questions about events that happened on this day in history.
 
-[Play knewit](https://knewit.jwalk.io/)
-
-**knewit** turns historical events from Wikimedia’s “On this day” feed into a daily trivia quiz. Each question is timed, and you type your answers in your own words.
+I generate the questions from Wikimedia’s “On this day” feed. You can answer in your own words.

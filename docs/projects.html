@@ -1,74 +1,34 @@
 ---
 layout: default
-title: projects
+title: Projects
+description: Play my daily games, see what a pen plotter can do, or dig into experiments with simulations, machine learning, and running data.
 ---
 
-<div class="mt-4 mb-2 fadein">
-  <p class="text-muted">
-    A smaller set of projects that still feels representative.
-  </p>
-</div>
+{% assign projects = site.pages | where: "is_project", true | sort: "order_index" | reverse %}
+{% assign featured = projects | where: "pinned", true %}
+{% assign archive = projects | where_exp: "project", "project.pinned != true" %}
 
-<h1>Selected Work</h1>
-<div class="row justify-content-center fadein">
-  {% assign proj_pages = site.pages | sort: "order_index" | reverse | where: "is_project", true | where: "pinned", true
-  %}
-  {% for project in proj_pages %}
-  <div class="col-sm-6 mt-3">
-    <div class="card shadow">
-      <div class="card-body">
-        <p class="text-warning font-weight-bold" style="font-size: 10px;">
-        <svg width="3%" height="3%" viewBox="0 0 18 18">
-          <path fill="#ffc107" d="M13 4V2H5v2h1v5l-1.5 1.5V12H8v4l1 1 1-1v-4h3.5v-1.5L12 9V4z" fill-rule="evenodd">
-          </path>
-        </svg>
-        PINNED</p>
-        <h5 class="card-title d-flex flex-wrap align-items-baseline">
-          <span>{{ project.title }}</span>
-          {% if project.project_date %}
-          <small class="text-muted font-weight-normal flex-shrink-0 ml-auto pl-2">{{ project.project_date }}</small>
-          {% endif %}
-        </h5>
-        <h6 class="card-subtitle mb-2 text-muted">{{ project.tags | join: ", "}}</h6>
-        <p class="card-text">{{ project.description }}</p>
-        {% if project.status %}
-        <span class="btn btn-warning disabled">{{project.status}}</span>
-        {% else %}
-        <a href="{{project.url | replace: " .html", "" }}" class="btn btn-warning">Open project</a>
-        {% endif %}
-      </div>
-    </div>
+<section class="portfolio">
+  <h1>Projects</h1>
+  <h2 class="sr-only">Selected work</h2>
+  <div class="project-grid">
+    {% for project in featured %}
+      {% include project-card.html %}
+    {% endfor %}
   </div>
-  {% endfor %}
-</div>
+</section>
 
-<hr>
-<h1>Archive</h1>
-<p class="text-muted">
-  Older experiments, rougher builds, and projects I left up mostly as a record.
-</p>
-
-<div class="row justify-content-center fadein">
-  {% assign proj_pages = site.pages | sort: "order_index" | reverse | where: "is_project", true | where_exp: "project", "project.pinned != true" %}
-  {% for project in proj_pages %}
-  <div class="col-sm-6 mt-3">
-    <div class="card shadow">
-      <div class="card-body">
-        <h5 class="card-title d-flex flex-wrap align-items-baseline">
-          <span>{{ project.title }}</span>
-          {% if project.project_date %}
-          <small class="text-muted font-weight-normal flex-shrink-0 ml-auto pl-2">{{ project.project_date }}</small>
-          {% endif %}
-        </h5>
-        <h6 class="card-subtitle mb-2 text-muted">{{ project.tags | join: ", "}}</h6>
-        <p class="card-text">{{ project.description }}</p>
-        {% if project.status %}
-        <span class="btn btn-warning disabled">{{project.status}}</span>
-        {% else %}
-        <a href="{{project.url | replace: " .html", "" }}" class="btn btn-warning">Open project</a>
-        {% endif %}
-      </div>
+<section class="archive">
+  <h2>Archive</h2>
+  {% for project in archive %}
+  <article>
+    <span class="project-meta">{{ project.project_date }}</span>
+    <div>
+      <h3><a class="project-link" href="{{ project.url }}">{{ project.title }}</a></h3>
+      <p>{{ project.description }}</p>
+      <div class="project-meta">{{ project.tags | join: ", " }}</div>
     </div>
-  </div>
+    {% include arrow.html direction="diagonal" %}
+  </article>
   {% endfor %}
-</div>
+</section>
