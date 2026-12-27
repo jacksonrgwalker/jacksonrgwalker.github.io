@@ -13,7 +13,7 @@ Associate Director, Data Science (AI Engineering) | Promoted from Assistant Dire
 - Made both agents available directly to clients and as reusable components in other Moody's products.
 - Test model upgrades for regressions using deterministic checks on report content and LLM judges that compare drafts and score them against rubrics.
 
-National Funding | Small business loans and equipment financing | Feb 2022 - Mar 2023
+National Funding | SMB loan origination | Feb 2022 - Mar 2023
 Data Scientist II | Promoted from Data Scientist I in September 2022
 - Cut batch processing time in half by rebuilding data pipelines with Python, SQL and AWS.
 - Improved lead scoring for 35M+ prospects a month, guiding a $10M+ annual marketing budget.
@@ -27,7 +27,7 @@ SELECTED AI PROJECTS
 knewit | Daily history quiz with free-text answers | knewit.jwalk.io
 Cut median model latency from 946 ms to 116 ms in a test of two AI graders on 80 labeled answers.
 
-Subtext | Cooperative word game where each guess is also a clue | subtext.jwalk.io
+Subtext | Cooperative word game with asymmetric information | subtext.jwalk.io
 Evaluated three models for the AI teammate and chose one that won all 36 simulated games, matching the previous model at 54% lower estimated cost per game.
 
 Sorted | Three daily puzzles where players put five items in order | sorted.jwalk.io
