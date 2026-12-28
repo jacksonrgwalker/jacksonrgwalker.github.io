@@ -61,3 +61,13 @@ cd docs
 bundle install
 bundle exec jekyll serve
 ```
+
+## Market Mood Ring
+
+Open `/projects/marketmoodring.html` on the Jekyll server. The simulation and both models run in a browser worker with no separate build or API. The simulator preserves the original NumPy seed sequence. The browser uses deterministic model initialization and computes Wasserstein distances directly on sorted ten-day samples, so fitted labels can differ from the Python research code.
+
+Run the simulation and model tests from the repository root with Node.js 22.7 or newer.
+
+```sh
+node --test tests/marketmoodring.test.mjs
+```
