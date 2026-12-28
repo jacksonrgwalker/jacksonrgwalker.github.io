@@ -83,3 +83,25 @@ Run the renderer tests from the repository root with Node.js 22.7 or newer.
 ```sh
 node --test tests/squiggledraw.test.mjs
 ```
+
+## Cities by Roads
+
+Open `/projects/cities-by-roads.html` on the Jekyll server. The page restores the [January 2022 notebook](https://github.com/jacksonrgwalker/jacksonrgwalker.github.io/blob/d97bd298d06efe4feea9c6c730ca062dc1ffdc0a/static/projects/Cities%20By%20Roads.html) alongside a browser-based street map generator. The original San Diego image is a lossless WebP. The print controls, drawing and downloads run locally.
+
+Submitted place names go to [Photon](https://github.com/komoot/photon). Entering decimal latitude and longitude skips that lookup. Custom maps request vector tiles from [OpenFreeMap](https://openfreemap.org/), with up to four concurrent requests and 25 tiles per view. Road coverage varies by zoom level and location. The three example views load directly from `docs/assets/data/cities-by-roads`. These drawings use data from [© OpenStreetMap contributors under the ODbL](https://www.openstreetmap.org/copyright) via OpenFreeMap and [© OpenMapTiles](https://openmaptiles.org/). Keep the attribution on exported prints.
+
+Run the offline tests from the repository root with Node.js 22.7 or newer.
+
+```sh
+node --test tests/cities-by-roads*.test.mjs
+```
+
+The tile decoder in `docs/assets/js/cities-by-roads/mvt.min.js` bundles `@mapbox/vector-tile@2.0.4`, `@mapbox/point-geometry@1.1.0` and `pbf@4.0.1` using esbuild 0.25.12 with `--bundle --format=esm --minify`. Package links and licenses are in `mvt-licenses.txt`. The only entry point is
+
+```js
+import { VectorTile } from "@mapbox/vector-tile";
+import Pbf from "pbf";
+export function streets(bytes) {
+  return new VectorTile(new Pbf(bytes)).layers.transportation;
+}
+```
