@@ -105,3 +105,15 @@ export function streets(bytes) {
   return new VectorTile(new Pbf(bytes)).layers.transportation;
 }
 ```
+
+## Which Line Is Faster?
+
+Open `/projects/which-line-is-faster.html` on the Jekyll server. The browser simulates a grocery rush with a shared queue and a line at each register. Join both stores at the current time, scrub through the rush, or change the store settings. Reset restores the original example at 12:20 pm.
+
+The model in `docs/assets/js/which-line-is-faster/simulation.js` builds on the August 2023 queueing notebook and March 2025 SimPy checkout experiment. Every comparison reuses the same arrival times and baskets across both layouts. Arrivals stop after one hour, and all remaining shoppers finish. The summary pools individual waits over 100 seeded pairs of rushes. Changing the example with **New rush** leaves this reference sample unchanged.
+
+Run the simulation tests from the repository root with Node.js 22.7 or newer.
+
+```sh
+node --test tests/which-line-is-faster.test.mjs
+```

@@ -1,0 +1,134 @@
+---
+title: "Which Line Is Faster?"
+description: "Run the same grocery rush through two checkout layouts. Join both lines and compare your wait."
+layout: default
+project_date: "Aug 2023"
+order_index: 10.5
+tags: ["simulation", "queueing theory", "JavaScript"]
+pinned: false
+---
+
+<link rel="stylesheet" href="{% link assets/css/which-line-is-faster.css %}">
+
+<div class="checkout">
+  <header>
+    <h1>{% include project-art.html art="which-line-is-faster" %} Which Line Is Faster?</h1>
+    <p>Same shoppers, same groceries. Would you rather wait in one shared line or pick a register?</p>
+    <button id="new-rush" type="button" title="New rush" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c6 0 7-12 13-12h3m-3-3 3 3-3 3"/></svg>
+      New rush
+    </button>
+  </header>
+
+  <noscript>Enable JavaScript to run both checkouts in your browser.</noscript>
+  <div id="line-lab" hidden>
+    <section class="checkout-floor" aria-label="One simulated lunch rush">
+      <div class="stores">
+        {% assign layouts = "shared,separate" | split: "," %}
+        {% for kind in layouts %}
+        <section class="store {{ kind }}" aria-labelledby="{{ kind }}-title">
+          <div class="store-head">
+            <div>
+              <h2 id="{{ kind }}-title">{% if forloop.first %}One shared line{% else %}Separate lines{% endif %}</h2>
+              <span class="now"></span>
+            </div>
+            <div class="wait-stat">
+              <span class="metric">Avg. wait this hour</span>
+              <strong></strong>
+            </div>
+          </div>
+          <svg class="floor" viewBox="0 0 500 272" aria-hidden="true"></svg>
+        </section>
+        {% endfor %}
+      </div>
+
+      <div class="playback">
+        <button type="button" id="run-clock" aria-label="Play" title="Play">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9Z"/></svg>
+        </button>
+        <output id="store-clock" for="rush-time" aria-live="off"></output>
+        <input type="range" id="rush-time" min="0" max="3600" value="1200" aria-label="Time in the store">
+        <select id="speed" aria-label="Playback speed">
+          <option value="10">10×</option>
+          <option value="30" selected>30×</option>
+          <option value="60">60×</option>
+          <option value="120">120×</option>
+          <option value="300">300×</option>
+        </select>
+        <button type="button" id="join">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2m3-14v6m-3-3h6"/></svg>
+          <span>Join both lines</span>
+        </button>
+      </div>
+      <p id="rush-note" role="status"></p>
+    </section>
+
+    <form id="store-settings" autocomplete="off">
+      <div class="setting-head">
+        <h2>Store settings</h2>
+        <button id="reset-rush" type="reset">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>
+          Reset
+        </button>
+      </div>
+      <div class="setting-grid">
+        <label for="cashiers">Cashiers <output for="cashiers"></output>
+          <input type="range" id="cashiers" min="1" max="5" step="1">
+        </label>
+        <label for="rate">Avg. shoppers/hr <output for="rate"></output>
+          <input type="range" id="rate" min="10" max="110" step="5">
+        </label>
+        <label for="minutes">Avg. checkout <output for="minutes"></output>
+          <input type="range" id="minutes" min="1" max="6" step="0.5">
+        </label>
+        <label for="variation">Basket sizes
+          <select id="variation">
+            <option value="0">All the same</option>
+            <option value="0.5">Mixed</option>
+            <option value="1">Very different</option>
+          </select>
+        </label>
+        <label for="random">Picking a line
+          <select id="random">
+            <option value="0">Shortest</option>
+            <option value="0.2">Usually shortest</option>
+            <option value="1">Random</option>
+          </select>
+        </label>
+      </div>
+      <p id="capacity"></p>
+    </form>
+
+    <section class="many-rushes" aria-labelledby="many-heading">
+      <div>
+        <h2 id="many-heading">Across 100 lunch rushes</h2>
+        <p id="takeaway" role="status"></p>
+        <p id="sample"></p>
+      </div>
+      <table>
+        <caption class="sr-only">Waits across 100 simulated lunch rushes</caption>
+        <thead><tr><td></td><th scope="col" class="shared">One line</th><th scope="col" class="separate">Separate</th></tr></thead>
+        <tbody>
+          <tr id="average"><th scope="row">Average wait</th><td></td><td></td></tr>
+          <tr id="long-wait"><th scope="row">90th percentile</th><td></td><td></td></tr>
+          <tr id="no-wait"><th scope="row">No wait</th><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <section class="line-story">
+    <h2>Why the other line moves faster</h2>
+    <p>A shopper ahead of you needs a price check. The cashier next door finishes, and someone who arrived after you walks right up. A shared line gives that opening to whoever has waited longest. Separate lines give some shoppers a lucky break and leave others stuck.</p>
+    <p>I started exploring this in a Python notebook in August 2023 after getting frustrated with the lines at the grocery store. In March 2025, I built a checkout simulation in SimPy. I turned it into this side-by-side experiment in December 2026.</p>
+    <details>
+      <summary>How the simulation works</summary>
+      <p>Both stores start empty at noon. Shoppers arrive at random until 1 pm, then the cashiers finish every basket. Each shopper arrives at the same time and takes the same amount of time to check out in both stores. Wait time ends when checkout starts.</p>
+      <p>In the shared line, the first person waiting takes the next available cashier. In separate lines, shoppers always take a free register if possible. Otherwise they count everyone in each line, including whoever is checking out. Ties break randomly. “Usually shortest” picks at random 20% of the time. Nobody switches lines.</p>
+      <p>Arrivals follow a Poisson process. Checkout times are either constant or lognormally distributed, with a standard deviation of half the mean for mixed baskets and equal to the mean for very different baskets. Every cashier works at the same speed.</p>
+      <p>When you join, you bring an average basket into both stores at the time on the clock. A green number means the cashier is free. A plus sign counts people waiting beyond the edge of the drawing.</p>
+      <p>The 100 extra runs use the same settings and exclude your visit. They pool all shoppers, including anyone still in line at 1 pm. At least nine in ten shoppers wait no longer than the 90th percentile.</p>
+    </details>
+  </section>
+</div>
+<script type="module" src="{% link assets/js/which-line-is-faster/app.js %}"></script>
