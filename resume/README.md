@@ -13,7 +13,9 @@
 
 ## Preview and test
 
-From the repository root, run the following with uv, LibreOffice and Arial installed. Set `SOFFICE` to the executable path if Writer is installed in a nonstandard location.
+Install uv and LibreOffice Writer. On Ubuntu 24.04, the site build uses `libreoffice-writer-nogui` and `fonts-liberation` so Writer can use Liberation Sans for the template's Arial styles. The standard macOS LibreOffice app also works for local previews. Set `SOFFICE` to the executable path if Writer is installed in a nonstandard location.
+
+From the repository root, run the build and regression test.
 
 ```sh
 uv run --locked resume/build.py
@@ -26,8 +28,8 @@ Open the PDF under `docs/assets/pdf/`. Review wrapping and spacing when the text
 
 The [Pages workflow](../.github/workflows/pages.yml) runs on pushes to `gh-pages`. Keep **Settings → Pages → Source** set to **GitHub Actions**. The repository's default branch is separate from the publishing branch.
 
-1. A macOS runner builds the résumé with LibreOffice and locked Python dependencies. It can reuse the PDF for identical résumé files and workflow settings. The build checks that the export is one tagged page, has the same text in reading order, and preserves the links.
-2. The site job puts the PDF in `docs/assets/pdf/` and copies the same commit's source to `docs/resume.json`, even when the PDF is cached. After Jekyll builds the site, it checks both files byte for byte and verifies that `/resume` still points to the PDF.
+1. An Ubuntu 24.04 runner builds the résumé and site in one job. On a PDF cache miss, it installs headless LibreOffice Writer and the fonts, then runs the Python build with locked dependencies. The build checks that the export is one tagged page, has the same text in reading order, and preserves the links.
+2. With identical résumé files and workflow settings, the job can reuse the PDF and copy the current commit's JSON directly. After Jekyll runs, the workflow checks both files byte for byte and verifies that `/resume` still points to the PDF.
 3. If validation or rendering fails, the last successful site stays live. Read the failed step in [Actions](https://github.com/jacksonrgwalker/jacksonrgwalker.github.io/actions), correct the source and push again. For a transient runner error, rerun the failed job.
 
 A failed build also holds back any other site changes in that push. No action writes a commit to the branch.
