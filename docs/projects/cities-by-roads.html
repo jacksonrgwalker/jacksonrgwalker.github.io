@@ -3,8 +3,8 @@ title: Cities by Roads
 description: "Draw a city using only its streets. Search for a place and save the map as a print."
 layout: default
 tags: ["maps", "OpenStreetMap", "generative art"]
-project_date: "Jan 2022"
-order_index: 5.5
+project_date: "Dec 2019"
+order_index: 0
 pinned: false
 ---
 
@@ -97,17 +97,17 @@ pinned: false
 
   <section class="road-history">
     <figure>
-      <img src="{% link assets/img/cities-by-roads/san-diego-2022.webp %}" width="789" height="829" alt="The original gray street drawing of San Diego, with the bay curving around Coronado" loading="lazy">
-      <figcaption>San Diego, from the original notebook. <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></figcaption>
+      <img src="{% link assets/img/cities-by-roads/san-diego-2019.webp %}" width="960" height="850" alt="The original gray street drawing of San Diego, with the bay curving around Coronado" loading="lazy">
+      <figcaption>San Diego, from my December 2019 notebook. <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></figcaption>
     </figure>
     <div>
-      <h2>It started in San Diego</h2>
-      <p>In January 2022, I added a <a href="https://github.com/jacksonrgwalker/jacksonrgwalker.github.io/blob/d97bd298d06efe4feea9c6c730ca062dc1ffdc0a/static/projects/Cities%20By%20Roads.html">Jupyter notebook</a> to this site’s repository. I wanted to see how much of a city I could recognize from its roads alone.</p>
-      <p>I picked a point in San Diego and used <a href="https://osmnx.readthedocs.io/">OSMnx</a> to trace the streets around it. Look at the empty space along the bottom. You can make out the shape of the bay without drawing a drop of water.</p>
-      <p>In December 2026, I rebuilt the project so you can try it with a place you know. The new San Diego print starts at the same coordinates. The map width now measures the distance from one edge of the square to the other.</p>
+      <h2>Thirteen cities in a notebook</h2>
+      <p>In December 2019, I used <a href="https://osmnx.readthedocs.io/">OSMnx</a> to draw the streets of 13 U.S. cities in a Jupyter notebook. I wanted to see how much of a city I could recognize from its roads alone.</p>
+      <p>Take San Diego. Look at the empty space along the bottom of the map. You can trace the outline of the bay without drawing a drop of water.</p>
+      <p>In January 2022, I put a <a href="https://github.com/jacksonrgwalker/jacksonrgwalker.github.io/blob/d97bd298d06efe4feea9c6c730ca062dc1ffdc0a/static/projects/Cities%20By%20Roads.html">shorter version</a> on this site featuring <a href="{% link assets/img/cities-by-roads/san-diego-2022.webp %}">San Diego</a>. In December 2026, I rebuilt it so you can draw a place you know. The interactive map starts at the same coordinates as the 2022 version.</p>
       <details>
-        <summary>See the original Python code</summary>
-        <p>This excerpt uses the OSMnx syntax from the original notebook.</p>
+        <summary>See the San Diego code from 2022</summary>
+        <p>This Python excerpt uses the OSMnx syntax from the 2022 version.</p>
         <pre><code>import osmnx as ox
 import matplotlib.pyplot as plt
 

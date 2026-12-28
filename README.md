@@ -86,7 +86,7 @@ node --test tests/squiggledraw.test.mjs
 
 ## Cities by Roads
 
-Open `/projects/cities-by-roads.html` on the Jekyll server. The page restores the [January 2022 notebook](https://github.com/jacksonrgwalker/jacksonrgwalker.github.io/blob/d97bd298d06efe4feea9c6c730ca062dc1ffdc0a/static/projects/Cities%20By%20Roads.html) alongside a browser-based street map generator. The original San Diego image is a lossless WebP. The print controls, drawing and downloads run locally.
+Open `/projects/cities-by-roads.html` on the Jekyll server. The original December 2019 Jupyter notebook contained 13 U.S. city maps. The page pairs a resized San Diego print from that notebook with an excerpt from the [January 2022 website version](https://github.com/jacksonrgwalker/jacksonrgwalker.github.io/blob/d97bd298d06efe4feea9c6c730ca062dc1ffdc0a/static/projects/Cities%20By%20Roads.html). The interactive map uses the 2022 coordinates. The print controls, drawing and downloads run locally.
 
 Submitted place names go to [Photon](https://github.com/komoot/photon). Entering decimal latitude and longitude skips that lookup. Custom maps request vector tiles from [OpenFreeMap](https://openfreemap.org/), with up to four concurrent requests and 25 tiles per view. Road coverage varies by zoom level and location. The three example views load directly from `docs/assets/data/cities-by-roads`. These drawings use data from [© OpenStreetMap contributors under the ODbL](https://www.openstreetmap.org/copyright) via OpenFreeMap and [© OpenMapTiles](https://openmaptiles.org/). Keep the attribution on exported prints.
 
