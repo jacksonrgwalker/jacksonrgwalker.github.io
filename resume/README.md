@@ -1,6 +1,6 @@
 # AI Engineer résumé
 
-[resume.json](resume.json) on `gh-pages` is the source of truth. The dated files in the personal archive are snapshots. Edit the JSON here to change the website. A push to GitHub rebuilds and publishes the PDF. There is no Gist, external registry, or second repository to update.
+[resume.json](resume.json) on `gh-pages` is the source of truth. The dated files in the personal archive are snapshots. Push changes to publish the [PDF](https://jwalk.io/resume) and [JSON](https://jwalk.io/resume.json) together. The JSON is a byte-for-byte copy of this file. Keep private notes out of every field, including custom fields omitted from the PDF.
 
 ## Edit the content
 
@@ -27,7 +27,7 @@ Open the PDF under `docs/assets/pdf/`. Review wrapping and spacing when the text
 The [Pages workflow](../.github/workflows/pages.yml) runs on pushes to `gh-pages`. Keep **Settings → Pages → Source** set to **GitHub Actions**. The repository's default branch is separate from the publishing branch.
 
 1. A macOS runner builds the résumé with LibreOffice and locked Python dependencies. It can reuse the PDF for identical résumé files and workflow settings. The build checks that the export is one tagged page, has the same text in reading order, and preserves the links.
-2. The site job puts that PDF in `docs/assets/pdf/`, builds Jekyll from `docs/`, and checks the PDF and redirect in the result. Only the built site is deployed.
+2. The site job puts the PDF in `docs/assets/pdf/` and copies the same commit's source to `docs/resume.json`, even when the PDF is cached. After Jekyll builds the site, it checks both files byte for byte and verifies that `/resume` still points to the PDF.
 3. If validation or rendering fails, the last successful site stays live. Read the failed step in [Actions](https://github.com/jacksonrgwalker/jacksonrgwalker.github.io/actions), correct the source and push again. For a transient runner error, rerun the failed job.
 
 A failed build also holds back any other site changes in that push. No action writes a commit to the branch.

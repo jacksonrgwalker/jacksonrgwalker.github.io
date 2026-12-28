@@ -2,7 +2,7 @@
 # requires-python = ">=3.12,<3.13"
 # dependencies = ["jsonschema==4.26.0", "python-docx==1.2.0", "pypdf==6.21.4"]
 # ///
-"""Build the local exports and the Jekyll PDF with uv run --locked resume/build.py."""
+"""Build the local exports and Jekyll assets with uv run --locked resume/build.py."""
 from __future__ import annotations
 
 import calendar
@@ -28,14 +28,15 @@ from jsonschema import Draft7Validator, FormatChecker
 from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parent
-# Keep the public URL stable even if the display name in the JSON changes.
+# Keep the public URLs stable even if the display name in the JSON changes.
+SITE_JSON = ROOT.parent / "docs" / "resume.json"
 SITE_PDF = ROOT.parent / "docs" / "assets" / "pdf" / "Jackson Walker's Resume.pdf"
 LOCAL = ROOT / "Jackson Walker Resume"
 INLINE = re.compile(r"\*\*(.+?)\*\*|\[([^]]+)\]\((https?://[^\s)]+)\)")
 
 
-def load_resume():
-    data = json.loads((ROOT / "resume.json").read_text(encoding="utf-8"))
+def load_resume(source):
+    data = json.loads(source.decode("utf-8"))
     schema = json.loads((ROOT / "schema/schema.json").read_text(encoding="utf-8"))
     validator = Draft7Validator(schema, format_checker=FormatChecker())
     errors = [f"{e.json_path} — {e.message}" for e in validator.iter_errors(data)]
@@ -273,7 +274,8 @@ def verify(pdf, doc, plain):
 
 
 def main():
-    data = load_resume()
+    source = (ROOT / "resume.json").read_bytes()
+    data = load_resume(source)
     doc = document(data)
     plain, markdown = text_outputs(doc)
     with TemporaryDirectory(dir=ROOT) as tmp:
@@ -282,14 +284,19 @@ def main():
         doc.save(docx)
         pdf = export(docx, folder)
         verify(pdf, doc, plain)
+        # Preview the exact validated input at /resume.json in local Jekyll.
+        website_json = folder / "resume.json"
+        website_json.write_bytes(source)
         docx.with_suffix(".md").write_text(markdown, encoding="utf-8")
         docx.with_suffix(".txt").write_text(plain, encoding="utf-8")
         SITE_PDF.parent.mkdir(parents=True, exist_ok=True)
         for suffix in (".docx", ".md", ".txt"):
             docx.with_suffix(suffix).replace(LOCAL.with_suffix(suffix))
         pdf.replace(SITE_PDF)
+        website_json.replace(SITE_JSON)
     print("Built DOCX, Markdown and text in", ROOT)
     print("Website PDF:", SITE_PDF)
+    print("Website JSON:", SITE_JSON)
 
 
 if __name__ == "__main__":

@@ -5,7 +5,8 @@ _site
 vendor
 .DS_Store
 
-# Local exports produced from resume/resume.json, including the Pages asset.
+# Local exports produced from resume/resume.json, including the Pages assets.
+/docs/resume.json
 /docs/assets/pdf/Jackson Walker's Resume.pdf
 /resume/Jackson Walker Resume.docx
 /resume/Jackson Walker Resume.md

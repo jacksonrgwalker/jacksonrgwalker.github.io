@@ -4,7 +4,7 @@ This is all the code for my website. Unless you meant to be here, [go to my webs
 
 ## Update the résumé
 
-Edit [resume/resume.json](resume/resume.json) on **`gh-pages`**, the branch that publishes this site. Commit and push the change. [Publish jwalk.io](.github/workflows/pages.yml) builds the PDF before Jekyll runs, then deploys the site to GitHub Pages. [jwalk.io/resume](https://jwalk.io/resume) and existing links to the PDF stay the same. This repository is public, including fields that the template does not display.
+Edit [resume/resume.json](resume/resume.json) on **`gh-pages`**, the branch that publishes this site. Commit and push the change. [Publish jwalk.io](.github/workflows/pages.yml) deploys the [PDF](https://jwalk.io/resume) and [machine-readable JSON](https://jwalk.io/resume.json) together. The JSON endpoint exposes the entire source, including fields that the PDF template does not display.
 
 To preview a change or serve a fresh clone locally, install [uv](https://docs.astral.sh/uv/) and LibreOffice with Arial available. Run this from the repository root before starting Jekyll.
 
@@ -12,7 +12,7 @@ To preview a change or serve a fresh clone locally, install [uv](https://docs.as
 uv run --locked resume/build.py
 ```
 
-The build writes the public PDF to `docs/assets/pdf/Jackson Walker's Resume.pdf` and editable DOCX, Markdown and plain text copies beside the JSON. These four files are generated and ignored by Git. Make permanent edits in the JSON. The [résumé guide](resume/README.md) describes the fields, validation and deployment checks.
+The build writes the website copies to `docs/resume.json` and `docs/assets/pdf/Jackson Walker's Resume.pdf`. It also creates DOCX, Markdown and plain text exports beside the source. Git ignores these generated files. The [résumé guide](resume/README.md) describes the fields, validation and deployment checks.
 
 ## Local Jekyll setup
 

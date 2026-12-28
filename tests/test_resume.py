@@ -20,6 +20,7 @@ class ResumeBuild(unittest.TestCase):
             src = original / entry
             (shutil.copytree if src.is_dir() else shutil.copy2)(src, self.source / entry)
         self.data = json.loads((self.source / "resume.json").read_text(encoding="utf-8"))
+        self.public_json = self.root / "docs/resume.json"
         self.pdf = self.root / "docs/assets/pdf/Jackson Walker's Resume.pdf"
 
     def build(self, failure=None):
@@ -35,6 +36,7 @@ class ResumeBuild(unittest.TestCase):
         else:
             self.assertEqual(result.returncode, 0, log)
             self.assertIn("Verified one tagged page", log)
+            self.assertEqual(self.public_json.read_bytes(), (self.source / "resume.json").read_bytes())
 
     def test_json_changes_rebuild_exports_and_errors_preserve_previous_pdf(self):
         self.build()
@@ -45,6 +47,7 @@ class ResumeBuild(unittest.TestCase):
         self.data["basics"]["label"] = "Example | AI"
         self.build()
         good = self.pdf.read_bytes()
+        good_json = self.public_json.read_bytes()
         self.assertNotEqual(good, baseline)
         for ext in ("md", "txt"):
             text = (self.source / f"Jackson Walker Resume.{ext}").read_text(encoding="utf-8")
@@ -57,10 +60,12 @@ class ResumeBuild(unittest.TestCase):
         job["startDate"] = "invalid"
         self.build(failure="startDate")
         self.assertEqual(self.pdf.read_bytes(), good)
+        self.assertEqual(self.public_json.read_bytes(), good_json)
         job["startDate"] = date
         job["highlights"] = ["Test line to force a second page."] * 60
         self.build(failure="Layout overflowed")
         self.assertEqual(self.pdf.read_bytes(), good)
+        self.assertEqual(self.public_json.read_bytes(), good_json)
 
 
 if __name__ == "__main__":

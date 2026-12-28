@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   resume:
-    # Match the Mac layout and Arial fonts used for the reviewed PDF.
+    # Use the same macOS rendering pipeline as the reviewed PDF.
     runs-on: macos-15
     timeout-minutes: 15
     steps:
@@ -58,13 +58,16 @@ jobs:
         with:
           name: resume-pdf
           path: docs/assets/pdf
+      - name: Publish the JSON source from this commit, even on PDF cache hits
+        run: cp resume/resume.json docs/resume.json
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
         with:
           source: ./docs
           destination: ./_site
-      - name: Check the published file and redirect
+      - name: Check the published JSON, PDF and redirect
         run: |
+          cmp resume/resume.json _site/resume.json
           file="assets/pdf/Jackson Walker's Resume.pdf"
           cmp "docs/$file" "_site/$file"
           grep -Fq "/assets/pdf/Jackson%20Walker's%20Resume.pdf" _site/resume.html
