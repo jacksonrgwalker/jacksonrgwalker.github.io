@@ -1,7 +1,9 @@
 <header class="site-header">
   <nav class="wrap" aria-label="Main">
     <a class="brand" href="/" aria-label="jwalk.io home">
+      {% unless page.url == '/' %}
       <img id="logo" src="/assets/img/logo/jwalk_logo_animation_f1.svg" alt="" width="42" height="42">
+      {% endunless %}
       jwalk.io
     </a>
 

@@ -23,7 +23,6 @@
 
 .contact {
   padding-top: 10%;
-  > img { width: 84%; }
   .actions { display: flex; gap: 0 1.25rem; }
   .email {
     font-size: clamp(1.15rem, 2.25vw, 1.8rem);
@@ -34,10 +33,14 @@
   }
 }
 
+.contact > img, .game .project-art {
+  width: 12rem;
+  justify-self: center;
+}
+
 .project-content {
   overflow-wrap: anywhere;
   .back-link { margin-bottom: 1.5rem; }
-  .project-art { aspect-ratio: 1.4; }
   > h2, > h3 { margin: 1.4em 0 .6em; }
   > h1 { margin-top: .25em; }
   > h1 .MathJax_CHTML { max-width: 100%; overflow-x: auto; padding-bottom: .15em; }

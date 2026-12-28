@@ -10,7 +10,7 @@ $ink: #191916;
 $body: #484844;
 $muted: #66665f;
 $rule: #deded6;
-$sun: #ffcb27;
+$sun: #fcc82f;
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -114,11 +114,10 @@ p a:hover, .project-content li a:hover { background: #ffedaa; }
   }
 }
 
-#logo { width: 2.625rem; margin-left: -.25rem; }
+.site-header #logo { width: 2.625rem; margin-left: -.25rem; }
 .arrow { flex: none; width: 1.2em; height: 1.2em; }
-.diagonal { transform: rotate(-45deg); }
+.diagonal path { transform: rotate(-45deg); transform-origin: center; }
 .back { transform: rotate(180deg); }
-.down { transform: rotate(90deg); }
 
 .site-footer {
   border-top: 1px solid $rule;
@@ -162,40 +161,31 @@ p a:hover, .project-content li a:hover { background: #ffedaa; }
 /* Home */
 .intro {
   display: grid;
-  grid-template-columns: 49% 51%;
+  grid-template-columns: 3fr 2fr;
   align-items: center;
-  padding: clamp(3rem, 4.3vw, 3.75rem) 0;
+  padding: clamp(3rem, 6vw, 5.5rem) 0;
+
+  #logo { width: 72%; max-width: 18rem; justify-self: center; }
+  h1 {
+    font-size: clamp(2.5rem, 6.55vw, 5.375rem);
+    letter-spacing: -.055em;
+    margin: 0 0 1.25rem;
+  }
   p {
-    max-width: 24em;
-    margin: 0 1rem 1.7rem 0;
-    font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+    max-width: 22em;
+    margin: 0 0 1.75rem;
+    font-size: clamp(1.125rem, 1.7vw, 1.375rem);
     line-height: 1.55;
   }
 }
 
-.intro .name {
-  width: 82%;
-  margin: 0 0 1.4rem;
-
-  .walking-name, button { display: block; width: 100%; }
-  button {
-    background: transparent;
-    color: inherit;
-    padding: 0;
-    border: 0;
-    cursor: pointer;
-    &:focus-visible { outline: 3px solid #3263ba; outline-offset: 4px; }
-  }
-}
-
-.coast { mix-blend-mode: multiply; filter: contrast(1.04); width: 100%; }
 .selected { border-top: 1px solid $rule; padding-top: 2.5rem; }
 .section-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1.65rem;
+  margin-bottom: 2rem;
 
   a { white-space: nowrap; }
 }
@@ -204,7 +194,7 @@ p a:hover, .project-content li a:hover { background: #ffedaa; }
 .project-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2.25rem 1.65rem;
+  gap: 2.5rem 4.5%;
 }
 
 .project-card, .archive article {
@@ -212,12 +202,13 @@ p a:hover, .project-content li a:hover { background: #ffedaa; }
   p { font-size: 1.025rem; line-height: 1.55; margin: .55rem 0 0; }
 }
 
-.project-card {
+.project-card .project-link { display: block; }
+.project-card h3 {
   display: flex;
-  flex-direction: column;
-  p { flex: 1; }
+  align-items: center;
+  gap: .35em;
+  .arrow { width: .9em; height: .9em; }
 }
-.project-card h3 { display: flex; align-items: center; justify-content: space-between; }
 .project-link::after { content: ""; position: absolute; inset: 0; }
 .project-link:hover, .project-link:hover h3 {
   text-decoration: underline;
@@ -226,32 +217,18 @@ p a:hover, .project-content li a:hover { background: #ffedaa; }
   text-underline-offset: .15em;
 }
 
-.project-art {
-  aspect-ratio: 1.92;
-  position: relative;
-  overflow: hidden;
-  border-radius: .9rem;
-  margin-bottom: 1.3rem;
-  img {
-    position: absolute;
-    inset: 0;
-    height: 70%;
-    width: 86%;
-    margin: auto;
-    object-fit: contain;
-  }
-}
-
-.subtext { background: #e3defa; }
-.sorted { background: #ccebdc; img { height: 77%; } }
-.knewit { background: #ffdabb; img { height: 81%; } }
-.squiggledraw { background: #ffecb3; img { height: 78%; } }
+.project-card .project-art { width: 3.5rem; margin-bottom: 1.15rem; }
 
 .portfolio, .album, .project-content, .about, .contact { padding-top: clamp(2.5rem, 5vw, 4.5rem); }
 .portfolio {
   .project-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .project-card {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
   h1 { margin-bottom: 2.5rem; }
-  .project-art { aspect-ratio: 1.55; }
 }
 
 .project-meta { font-size: .84rem; color: $muted; margin-top: .65rem; }
@@ -270,8 +247,6 @@ p a:hover, .project-content li a:hover { background: #ffedaa; }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .project-art img { transition: transform .25s ease; }
-  .project-link:hover img, .project-link:focus-visible img { transform: scale(1.06) rotate(-3deg); }
   .button, .resume-link, .social-links a { transition: background .15s; }
 }
 
