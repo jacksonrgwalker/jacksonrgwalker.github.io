@@ -71,3 +71,15 @@ Run the simulation and model tests from the repository root with Node.js 22.7 or
 ```sh
 node --test tests/marketmoodring.test.mjs
 ```
+
+## SquiggleDraw
+
+Open `/projects/PySquiggleDraw.html` on the Jekyll server. Choose a photo or try the example of Gus, adjust the drawing, and download an SVG for plotting or a PNG for sharing. The browser handles image decoding, drawing, and export locally. No image service or API key is needed.
+
+The renderer in `docs/assets/js/squiggledraw/drawing.js` adapts [the original Python algorithm](https://github.com/jacksonrgwalker/PySquiggleDraw). It represents each half-wave with a Bézier curve and keeps each row as a single open path for pen plotting.
+
+Run the renderer tests from the repository root with Node.js 22.7 or newer.
+
+```sh
+node --test tests/squiggledraw.test.mjs
+```
