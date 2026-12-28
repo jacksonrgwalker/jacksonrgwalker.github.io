@@ -1,0 +1,140 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/jsonresume.org/master/packages/schema/schema.json",
+  "basics": {
+    "name": "Jackson Walker",
+    "label": "AI Engineer | Agentic Systems",
+    "email": "jacksonwalker@berkeley.edu",
+    "phone": "(858) 525-1412",
+    "url": "https://jwalk.io/",
+    "profiles": [
+      {
+        "network": "LinkedIn",
+        "username": "jacksonrgwalker",
+        "url": "https://www.linkedin.com/in/jacksonrgwalker/"
+      },
+      {
+        "network": "GitHub",
+        "username": "jacksonrgwalker",
+        "url": "https://github.com/jacksonrgwalker/"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "Moody's Analytics",
+      "description": "Financial data and risk management software",
+      "position": "Associate Director, Data Science (AI Engineering)",
+      "startDate": "2023-10",
+      "custom": {
+        "promotionCount": 2,
+        "latestPromotionDate": "2025-07"
+      },
+      "highlights": [
+        "Serve as founding engineer and technical lead for **Report Intelligence**, shaping the architecture and product roadmap of the AI reporting platform that powers [Moody's Credit Memo](https://www.moodys.com/web/en/us/capabilities/gen-ai/agentic-solutions/credit-memo.html).",
+        "Report Intelligence pairs a chat agent with a second agent that writes reports in the background.",
+        "Built the chat agent so analysts can explore data and create reusable report templates in plain English.",
+        "Authored the template specification and built the background agent that follows each template to retrieve financial data, run the requested analyses and format each section of the report.",
+        "Made both agents available directly to clients and as reusable components in other Moody's products.",
+        "Test model upgrades for regressions by running deterministic checks on expected report content and using LLM judges to compare pairs of drafts and score individual reports against a rubric."
+      ]
+    },
+    {
+      "name": "National Funding",
+      "description": "SMB loan origination",
+      "position": "Data Scientist II",
+      "startDate": "2022-02",
+      "endDate": "2023-03",
+      "custom": {
+        "promotionCount": 1,
+        "latestPromotionDate": "2022-09"
+      },
+      "highlights": [
+        "Cut batch processing time in half by rebuilding data pipelines with Python, SQL and AWS.",
+        "Improved lead scoring for 35M+ prospects a month, guiding a $10M+ annual marketing budget."
+      ]
+    },
+    {
+      "name": "Webster Pacific",
+      "description": "Business strategy and data analytics",
+      "position": "Data Manager",
+      "startDate": "2019-07",
+      "endDate": "2022-02",
+      "custom": {
+        "promotionCount": 1,
+        "latestPromotionDate": "2021-08"
+      },
+      "highlights": [
+        "Led three analysts in forecasting demand, optimizing marketing spend and measuring store traffic."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "knewit",
+      "description": "Daily history quiz with free-text answers",
+      "url": "https://knewit.jwalk.io/",
+      "highlights": [
+        "Cut median model latency from 946 ms to 116 ms in a test of two AI graders on 80 labeled answers."
+      ]
+    },
+    {
+      "name": "Subtext",
+      "description": "Cooperative word game with asymmetric information",
+      "url": "https://subtext.jwalk.io/",
+      "highlights": [
+        "Benchmarked three models for the AI teammate with a scripted partner and chose one that matched the previous model's 36 wins in 36 simulated games at 54% lower estimated cost per game."
+      ]
+    },
+    {
+      "name": "Sorted",
+      "description": "Three daily puzzles where players put five items in order",
+      "url": "https://sorted.jwalk.io/",
+      "highlights": [
+        "Used an LLM for research and Python to sort items and reject ties, duplicates and missing sources."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "name": "AI systems",
+      "keywords": [
+        "Context engineering",
+        "agentic retrieval",
+        "document parsing",
+        "evaluations",
+        "tool calling",
+        "structured outputs"
+      ]
+    },
+    {
+      "name": "Development",
+      "keywords": [
+        "Python",
+        "SQL",
+        "TypeScript",
+        "FastAPI",
+        "React",
+        "PostgreSQL",
+        "PySpark",
+        "Docker",
+        "AWS"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "UC Berkeley, Haas School of Business",
+      "studyType": "Master",
+      "area": "Financial Engineering",
+      "endDate": "2024-03",
+      "summary": "Top 5%"
+    },
+    {
+      "institution": "UC Santa Barbara",
+      "studyType": "B.S.",
+      "area": "Financial Mathematics and Statistics",
+      "endDate": "2019-06",
+      "summary": "Regents Scholar, High Honors"
+    }
+  ]
+}

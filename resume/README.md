@@ -1,0 +1,33 @@
+# AI Engineer résumé
+
+[resume.json](resume.json) on `gh-pages` is the source of truth. The dated files in the personal archive are snapshots. Edit the JSON here to change the website. A push to GitHub rebuilds and publishes the PDF. There is no Gist, external registry, or second repository to update.
+
+## Edit the content
+
+- Follow the [JSON Resume schema](https://jsonresume.org/schema). The layout uses `basics`, `work`, `projects`, `skills` and `education`. Keep the most recent entries first. Additional sections need a rendering rule in [build.py](build.py).
+- Each `work` entry represents one employer. Its dates cover the full tenure. Use `YYYY-MM` and omit `endDate` for the current employer. Use the latest title for `position`.
+- Set `custom.promotionCount` and `custom.latestPromotionDate` together or omit both. The latter is the date of the most recent promotion. Other renderers may ignore these fields.
+- Each work highlight becomes a bullet. The renderer supports `**bold**` and `[label](https://example.org/)` in highlights. For each project, describe the product in `description` and the engineering work in `highlights`.
+- Keep [layout.docx](template/layout.docx) empty. It supplies page settings and named styles, including the Heading 1 divider. Use LibreOffice Writer to edit its styles.
+- Validation uses the local [JSON Resume 1.11.0 schema](schema/schema.json), distributed under the [upstream MIT license](schema/LICENSE). Keep the schema snapshot and the renderer in sync if upgrading.
+
+## Preview and test
+
+From the repository root, run the following with uv, LibreOffice and Arial installed. Set `SOFFICE` to the executable path if Writer is installed in a nonstandard location.
+
+```sh
+uv run --locked resume/build.py
+python3 tests/test_resume.py
+```
+
+Open the PDF under `docs/assets/pdf/`. Review wrapping and spacing when the text or fonts change. For a one-off editable copy, open the generated `Jackson Walker Resume.docx` in LibreOffice Writer. A rebuild replaces local exports. The PDF contains selectable text and ordinary document metadata. It does not contain a copy of the source JSON.
+
+## Publishing
+
+The [Pages workflow](../.github/workflows/pages.yml) runs on pushes to `gh-pages`. Keep **Settings → Pages → Source** set to **GitHub Actions**. The repository's default branch is separate from the publishing branch.
+
+1. A macOS runner builds the résumé with LibreOffice and locked Python dependencies. It can reuse the PDF for identical résumé files and workflow settings. The build checks that the export is one tagged page, has the same text in reading order, and preserves the links.
+2. The site job puts that PDF in `docs/assets/pdf/`, builds Jekyll from `docs/`, and checks the PDF and redirect in the result. Only the built site is deployed.
+3. If validation or rendering fails, the last successful site stays live. Read the failed step in [Actions](https://github.com/jacksonrgwalker/jacksonrgwalker.github.io/actions), correct the source and push again. For a transient runner error, rerun the failed job.
+
+A failed build also holds back any other site changes in that push. No action writes a commit to the branch.
