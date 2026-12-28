@@ -4,9 +4,8 @@ jacksonwalker@berkeley.edu | (858) 525-1412 | jwalk.io | linkedin.com/in/jackson
 
 EXPERIENCE
 
-Moody's Analytics | Financial data and risk management software
-Associate Director, Data Science (AI Engineering) | Jul 2025 - Present | Promoted twice
-Assistant Director, Data Science (Jan 2024 - Jul 2025) | Data Science Intern (Oct 2023 - Jan 2024)
+Moody's Analytics | Oct 2023 - Present | Financial data and risk management software
+Associate Director, Data Science (AI Engineering) | Promoted twice, most recently in July 2025
 - Serve as founding engineer and technical lead for Report Intelligence, shaping the architecture and product roadmap of the AI reporting platform that powers Moody's Credit Memo.
 - Report Intelligence pairs a chat agent with a second agent that writes reports in the background.
 - Built the chat agent so analysts can explore data and create reusable report templates in plain English.
@@ -14,13 +13,13 @@ Assistant Director, Data Science (Jan 2024 - Jul 2025) | Data Science Intern (Oc
 - Made both agents available directly to clients and as reusable components in other Moody's products.
 - Test model upgrades for regressions by running deterministic checks on expected report content and using LLM judges to compare pairs of drafts and score individual reports against a rubric.
 
-National Funding | SMB loan origination
-Data Scientist II | Sep 2022 - Mar 2023 | Promoted from Data Scientist I (Feb 2022 - Sep 2022)
+National Funding | Feb 2022 - Mar 2023 | SMB loan origination
+Data Scientist II | Promoted in September 2022
 - Cut batch processing time in half by rebuilding data pipelines with Python, SQL and AWS.
 - Improved lead scoring for 35M+ prospects a month, guiding a $10M+ annual marketing budget.
 
-Webster Pacific | Business strategy and data analytics
-Data Manager | Aug 2021 - Feb 2022 | Promoted from Associate Consultant (Jul 2019 - Aug 2021)
+Webster Pacific | Jul 2019 - Feb 2022 | Business strategy and data analytics
+Data Manager | Promoted in August 2021
 - Led three analysts in forecasting demand, optimizing marketing spend and measuring store traffic.
 
 SELECTED AI PROJECTS
