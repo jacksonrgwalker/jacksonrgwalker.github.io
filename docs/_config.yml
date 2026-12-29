@@ -19,11 +19,11 @@
 # in the templates via {{ site.myvariable }}.
 
 title: Jackson Walker
-tagline: Data scientist and AI engineer
+tagline: AI engineer
 email: jacksonrgwalker@gmail.com
 description: >-
-  I build AI agents at Moody’s. Explore my puzzle games,
-  pen plotter drawings, and experiments with data and code.
+  AI engineer at Moody’s. I build agents for financial analysis and reporting,
+  and make puzzle games and pen plotter drawings.
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://jwalk.io" # link previews need absolute URLs
 twitter_username: jwalk_io
@@ -47,7 +47,7 @@ defaults:
         path: /assets/img/social-card.png
         width: 1200
         height: 630
-        alt: Jackson Walker, data scientist and AI engineer
+        alt: Jackson Walker, AI engineer
 # give every page in the projects folder the is_project: true flag so that we can automatically filter pages in the projects page  
   - scope:
       path: "projects"

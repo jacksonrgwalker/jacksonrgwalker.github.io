@@ -1,7 +1,7 @@
 ---
 tags: ["Regime Detection", "Hidden Markov Models", "Research"]
 layout: default
-description: "Simulate a market and see how well two models spot changes in its behavior."
+description: "A market simulator for comparing two regime detection models."
 title: "Market Mood Ring"
 order_index: 10
 project_date: "Apr 2023"
@@ -14,7 +14,7 @@ pinned: false
   <header class="mood-intro">
     <div>
       <h1><svg id="mood-ring" viewBox="0 0 100 100" aria-hidden="true"></svg>Market Mood Ring</h1>
-      <p>Simulate a market and see if two models can spot when it changes regimes.</p>
+      <p>Simulate a market that switches between two regimes, then compare how well two models detect the changes.</p>
     </div>
     <div class="mood-actions">
       <button type="button" id="generate" class="button">
@@ -108,7 +108,7 @@ pinned: false
       <p>Both models see the full series of returns and try to reconstruct the regimes without seeing the labels. The chart shows the last 500 days, starting from a price of 100 just before day one. The logarithmic scale gives equal percentage moves equal height. Point at the chart or use the arrow keys to inspect a day.</p>
       <p>The <strong>hidden Markov model</strong> learns each regime’s return distribution and the odds of switching. <strong>Wasserstein K-means</strong> groups similar sets of ten consecutive returns. It assigns each group’s label to the last day in the window, so it can take a few days to notice a switch. The models normally run for up to 200 and 50 iterations, respectively. Both stop early if the fit settles.</p>
       <p>With two states, the more frequent prediction over the full series is labeled common. A hit is a correctly identified rare day. A false alarm is a common day labeled rare. With more states, the dots show days per state, ordered by frequency over the full series. The three rings trace the same timelines from the outside in.</p>
-      <p>Try setting both regimes to the same return and volatility. The market still switches, but the returns give the models no clues. Keep the seed fixed to compare settings on the same sequence of random draws.</p>
+      <p>Try setting both regimes to the same return and volatility. The market still switches, but nothing in the returns shows it. Keep the seed fixed to compare settings on the same sequence of random draws.</p>
     </details>
     <div class="actions">
       <a class="text-link" href="{{ site.data.redirect_reference[0].bofa_project }}">Research paper {% include arrow.html direction="diagonal" %}</a>

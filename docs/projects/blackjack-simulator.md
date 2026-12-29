@@ -1,6 +1,6 @@
 ---
 tags: ["pure python", "simulation", "blackjack"]
-description: "What happens if you hit on 17? Compare blackjack strategies over thousands of simulated hands."
+description: "A blackjack simulator in pure Python for comparing strategies over thousands of rounds."
 layout: project
 order_index: 5
 project_date: "Mar 2021"
@@ -8,11 +8,11 @@ project_date: "Mar 2021"
 
 # Blackjack Simulator
 
-[Github](https://github.com/jacksonrgwalker/blackjack-simulator)
+[GitHub](https://github.com/jacksonrgwalker/blackjack-simulator)
 
-A simple, pure python simulator for the card game blackjack.
+A blackjack simulator written in pure Python.
 
-You can simulate a game by first initializing the players along with the dealer.
+Start by creating the players and the dealer.
 ```python
 from blackjack import Player, Dealer, Table, Game, DealerStrat
 
@@ -23,9 +23,9 @@ cody = Player(strategy = DealerStrat(max_hit_value=16), name='Cody')
 dealer=Dealer(strategy = DealerStrat(max_hit_value=16))
 ```
 
-The `DealerStrat` is a simple strategy that most casino dealers are directed to follow: you must hit if you are below a certain threshold, otherwise stay. Other strategies can be easily implemented.
+`DealerStrat` works like the rule casino dealers follow: hit up to a set value, then stay. You can also write your own strategies.
 
-Now, we the players sit around a table and start the game.
+Next, seat the players at a table and start the game.
 
 ```python
 big_table = Table(dealer, players=[jack,zack,cody])
@@ -35,7 +35,7 @@ game.simulate_rounds(1, verbose=True, delay=1)
 ```
 ![example clip](https://github.com/jacksonrgwalker/blackjack-simulator/blob/main/example.gif?raw=true)
 
-You can access a summary of the game.
+`summary()` shows the results. This example is from a game after three rounds.
 ```python
 game.summary()
 ```
@@ -46,7 +46,7 @@ Zack | Win Rate: 0.3333 | Draw Rate: 0.0000
 Cody | Win Rate: 0.6667 | Draw Rate: 0.0000
 ```
 
-You can compare strategies by simulating many rounds.
+To compare strategies, simulate many rounds. Here, players who hit up to 13 or 14 won most often.
 
 ```python
 players = [Player(strategy = DealerStrat(max_hit_value=i), name=f'Max Hit on {i}') for i in range(9,21)]

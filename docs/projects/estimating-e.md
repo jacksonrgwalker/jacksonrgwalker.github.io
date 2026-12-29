@@ -1,6 +1,6 @@
 ---
 tags: ["monte carlo", "statistics", "simulation"]
-description: "Add random numbers drawn uniformly from 0 to 1 until the sum exceeds 1. Why does it take about 2.718 draws?"
+description: "A Monte Carlo estimate of e from sums of random numbers."
 layout: project
 order_index: 7
 title: Estimating Euler’s number
@@ -8,9 +8,9 @@ project_date: "Feb 2022"
 ---
 # Estimating $$e = 2.71828...$$
 
-[Github](https://github.com/jacksonrgwalker/estimating-e)
+[GitHub](https://github.com/jacksonrgwalker/estimating-e)
 
-Continuing the trend of estimating well-known constants using the [Monte Carlo method](https://en.wikipedia.org/wiki/Monte_Carlo_method), here I wrote some code to approximate the value of [$$e$$, Euler's number](https://en.wikipedia.org/wiki/E_(mathematical_constant)). 
+After [estimating π](/projects/estimating-pi), I used the same [Monte Carlo method](https://en.wikipedia.org/wiki/Monte_Carlo_method) to approximate [$$e$$, Euler's number](https://en.wikipedia.org/wiki/E_(mathematical_constant)). 
 
 
 The commonly known infinite series expansion for $$e$$ is
@@ -19,10 +19,10 @@ $$
 e = \sum^{\infty}_{n=0} \frac{1}{n!} = 1 + \frac{1}{1} + \frac{1}{1 \cdot 2} + \frac{1}{1 \cdot 2 \cdot 3} + ...
 $$
 
-We could approximate $$e$$ computationally using this representation, but but that does not involve any random sampling, which is at the heart of the Monte Carlo method. Instead, we are going to use a [not as well known method](https://www.jstor.org/stable/2685243?seq=1#page_scan_tab_contents) to estimate $$e$$. 
+Adding up those terms would approximate $$e$$ without any random sampling. The Monte Carlo version uses a [lesser-known method](https://www.jstor.org/stable/2685243?seq=1#page_scan_tab_contents) to estimate $$e$$. 
 
 
-If you take the *sum* of independent [uniform random variables](https://en.wikipedia.org/wiki/Continuous_uniform_distribution) (FYI, this sum is known as the [Irwin-Hall distribution](https://en.wikipedia.org/wiki/Irwin%E2%80%93Hall_distribution)) until you reach greater than 1, the number of values summed is itself another random variable. Let's call this new random variable $$ξ$$ (the greek symbol Xi). Interestingly, the expected value of ξ is $$e$$. 
+If you take the *sum* of independent [uniform random variables](https://en.wikipedia.org/wiki/Continuous_uniform_distribution) until it passes 1, the number of values you added is also a random variable. Call it $$ξ$$ (the Greek letter xi). Its expected value is $$e$$. For a fixed number of values, the sum follows the [Irwin–Hall distribution](https://en.wikipedia.org/wiki/Irwin%E2%80%93Hall_distribution). 
 
 
 $$
@@ -39,7 +39,7 @@ $$
 
 [The proof of the expected value](https://gwr3n.github.io/notes/Rossi_stochastic_e_2020.pdf) uses the infinite series representation from above. 
 
-Let's recreate this random variable, $$ξ$$, in Python, and estimate it's expected value.  
+Here is $$ξ$$ in Python, with a method to estimate its expected value.  
 
 
 ```python
@@ -113,7 +113,7 @@ class Xi:
 
 
 
-It took two random numbers between 0 and 1 to sum up to more than 1
+This time, it took two random numbers to pass 1.
 
 
 ```python
@@ -127,9 +127,9 @@ It took two random numbers between 0 and 1 to sum up to more than 1
 
 
 
-We can estimate the expected value of the random variable using $$n=1,000,000$$ observations. The result is pretty close to the actual value of $$e = 2.71828...$$
+With $$n=1,000,000$$ observations, the estimate is close to the actual value of $$e = 2.71828...$$
 
-Let's see how the value of the estimate changes as we use more and more observations...
+The next chart shows how the estimate changes with the number of observations.
 
 
 ```python
@@ -153,7 +153,7 @@ plt.ylabel('Estimate', fontsize=16);
     
 
 
-The dotted green line is the target value, $$e$$. As the number of observations increases, the estimate of the expected value gets closer to the target.
+The dashed green line is the target value, $$e$$. The estimates tend to get closer to it as the number of observations increases.
 
 
 ```python
@@ -174,7 +174,7 @@ plt.ylabel('Error', fontsize=16);
     
 
 
-A similar chart showing the absolute error by the number of observations.
+This chart shows the absolute error instead.
 
 
 ```python
@@ -197,4 +197,4 @@ plt.ylabel('Error (Rolling Mean)', fontsize=16);
     
 
 
-Finally, another chart of the absolute error, but using a rolling mean to smooth the line. We can see an asymptotic decrease in the error as we use more and more observations.
+A rolling mean smooths out the noise and makes the downward trend in the error easier to see.

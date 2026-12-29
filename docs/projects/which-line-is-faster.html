@@ -1,6 +1,6 @@
 ---
 title: "Which Line Is Faster?"
-description: "Run the same grocery rush through two checkout layouts. Join both lines and compare your wait."
+description: "A simulation comparing one shared checkout line with a line at each register."
 layout: default
 project_date: "Aug 2023"
 order_index: 10.5
@@ -13,7 +13,7 @@ pinned: false
 <div class="checkout">
   <header>
     <h1>{% include project-art.html art="which-line-is-faster" %} Which Line Is Faster?</h1>
-    <p>Same shoppers, same groceries. Would you rather wait in one shared line or pick a register?</p>
+    <p>The same shoppers go through two stores. One has a single shared line, and the other has a line at each register.</p>
     <button id="new-rush" type="button" title="New rush" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c6 0 7-12 13-12h3m-3-3 3 3-3 3"/></svg>
       New rush
@@ -118,9 +118,9 @@ pinned: false
   </div>
 
   <section class="line-story">
-    <h2>Why the other line moves faster</h2>
-    <p>A shopper ahead of you needs a price check. The cashier next door finishes, and someone who arrived after you walks right up. A shared line gives that opening to whoever has waited longest. Separate lines give some shoppers a lucky break and leave others stuck.</p>
-    <p>I started exploring this in a Python notebook in August 2023 after getting frustrated with the lines at the grocery store. In March 2025, I built a checkout simulation in SimPy. I turned it into this side-by-side experiment in December 2026.</p>
+    <h2>Why the layouts differ</h2>
+    <p>With separate lines, one slow checkout holds up everyone behind it, and someone who arrived after you can be served first at another register. With a shared line, the next free cashier always takes whoever has waited longest.</p>
+    <p>I started this in a Python notebook in August 2023, after getting frustrated with the lines at the grocery store. I built a checkout simulation in SimPy in March 2025 and this side-by-side version in December 2026.</p>
     <details>
       <summary>How the simulation works</summary>
       <p>Both stores start empty at noon. Shoppers arrive at random until 1 pm, then the cashiers finish every basket. Each shopper arrives at the same time and takes the same amount of time to check out in both stores. Wait time ends when checkout starts.</p>

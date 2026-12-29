@@ -1,6 +1,6 @@
 ---
 title: Cities by Roads
-description: "Draw a city using only its streets. Search for a place and save the map as a print."
+description: "Maps of cities drawn using only their streets."
 layout: default
 tags: ["maps", "OpenStreetMap", "generative art"]
 project_date: "Dec 2019"
@@ -12,7 +12,7 @@ pinned: false
 
 <div class="roads">
   <h1>{% include project-art.html art="cities-by-roads" %} Cities by Roads</h1>
-  <p>What does a city look like when all you can see are its streets?</p>
+  <p>Search for a place, draw it using only its streets and download the result.</p>
 
   <noscript>Turn on JavaScript to draw a map, or scroll down to see the original San Diego drawing.</noscript>
   <div class="road-studio" hidden>
@@ -101,10 +101,10 @@ pinned: false
       <figcaption>San Diego, from my December 2019 notebook. <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></figcaption>
     </figure>
     <div>
-      <h2>Thirteen cities in a notebook</h2>
+      <h2>The original notebook</h2>
       <p>In December 2019, I used <a href="https://osmnx.readthedocs.io/">OSMnx</a> to draw the streets of 13 U.S. cities in a Jupyter notebook. I wanted to see how much of a city I could recognize from its roads alone.</p>
-      <p>Take San Diego. Look at the empty space along the bottom of the map. You can trace the outline of the bay without drawing a drop of water.</p>
-      <p>In January 2022, I put a <a href="https://github.com/jacksonrgwalker/jacksonrgwalker.github.io/blob/d97bd298d06efe4feea9c6c730ca062dc1ffdc0a/static/projects/Cities%20By%20Roads.html">shorter version</a> on this site featuring <a href="{% link assets/img/cities-by-roads/san-diego-2022.webp %}">San Diego</a>. In December 2026, I rebuilt it so you can draw a place you know. The interactive map starts at the same coordinates as the 2022 version.</p>
+      <p>In the San Diego map, the empty space along the bottom is the bay. Its outline shows even though the water isn’t drawn.</p>
+      <p>In January 2022, I put a <a href="https://github.com/jacksonrgwalker/jacksonrgwalker.github.io/blob/d97bd298d06efe4feea9c6c730ca062dc1ffdc0a/static/projects/Cities%20By%20Roads.html">shorter version</a> on this site featuring <a href="{% link assets/img/cities-by-roads/san-diego-2022.webp %}">San Diego</a>. In December 2026, I rebuilt it to work for any place. The interactive map starts at the same coordinates as the 2022 version.</p>
       <details>
         <summary>See the San Diego code from 2022</summary>
         <p>This Python excerpt uses the OSMnx syntax from the 2022 version.</p>

@@ -1,25 +1,24 @@
 ---
 tags: ["python", "running", "strava", "API", "analysis", "regression", "polylines"]
-description: "How much did the hills slow me down on a half marathon across the Golden Gate Bridge?"
+description: "How hills affected my pace on a half marathon across the Golden Gate Bridge."
 layout: project
 order_index: 2
 project_date: "Jun 2020"
 ---
 # Pace Check II
 
-#### Further analysis of my longest run yet
+#### Hills and pace on a half marathon
 
-Hopefully you have already checked out my first project, [Pace Check](/projects/pace-check),
-where I briefly analyzed of one of my runs tracked with the [Strava App](https://www.strava.com/). This time, we are going to analyze my longest run: a half marathon across the Golden Gate Bridge! 
-
+In [Pace Check](/projects/pace-check), I analyzed one of my runs from [Strava](https://www.strava.com/). This time I looked at my longest run so far, a half marathon across the Golden Gate Bridge. 
 
 
-Completing this run was a long term goal of mine, and a significant personal challenge to overcome. About three and a half years ago I shattered two bones in my left leg necessitating two surgeries. As a result, it is very difficult and painful to train. But that's enough complaining- let's get started!
 
-Instead of downloading my running data like last time, I decided to connect to Strava using the [developer API](https://developers.strava.com/docs/reference/) instead.
-For this project I used the ready-to-go Python client, [stravaio](https://pypi.org/project/stravaio/). 
-Once I created a Strava API application I passed my credentials to the client, which returns my access token (this is secret so I won't be sharing it here).
-Now I can use the client to access my Strava account information, like recent runs.
+It was a long-term goal. About three and a half years earlier, I broke two bones in my left leg and needed two surgeries, which made training difficult.
+
+Instead of downloading the data like last time, I used Strava’s [developer API](https://developers.strava.com/docs/reference/)
+through the Python client [stravaio](https://pypi.org/project/stravaio/). 
+After I created a Strava API application, I passed my credentials to the client to get an access token.
+The client can then read my account data, such as recent runs.
 
 
 ```python
@@ -104,7 +103,7 @@ type(recent_runs_list[0])
 recent_runs = [run.to_dict() for run in recent_runs_list]
 ```
 
-Ok, so in the past month I have completed a handful of runs- but which is the one we want to analyze? Lets throw these in a dataframe so it is easy to view and see which run was the longest. 
+A DataFrame makes it easier to find the longest run from the past month. 
 
 
 ```python
@@ -451,7 +450,7 @@ recent_runs
 
 
 
-Lets also plot a bar chart of the distance for each run. 
+Here is the distance of each run. 
 
 
 ```python
@@ -466,7 +465,7 @@ recent_runs.set_index('id').distance.plot(kind='bar',
     
 
 
-Clearly the run with `id` of *3569837822* had a much larger distance than the other runs, so this must be the one we are looking for. 
+Run *3569837822* is much longer than the others, so that’s the half marathon. 
 
 
 ```python
@@ -520,13 +519,13 @@ longest_run
 
 
 
-It seems that the API gives us a lot more fields than we had when we downloaded the data directly in [Pace Check](/projects/pace-check). The big difference is that when we downloaded data directly, it was already in GPX format and had the geospatial information built in.
+The API returns more fields than the file I downloaded for [Pace Check](/projects/pace-check). That file was in GPX format, with the location of each point already included.
 
-The geospatial information is given to us by the API here, but it is not obvious. The [Strava developer docs](https://developers.strava.com/docs/#polylines) explain that lines are encoded using the [Google encoded polyline algorithm](https://developers.google.com/maps/documentation/utilities/polylinealgorithm). 
+The API includes the route too, but in a less obvious form. The [Strava developer docs](https://developers.strava.com/docs/#polylines) explain that lines are encoded using the [Google encoded polyline algorithm](https://developers.google.com/maps/documentation/utilities/polylinealgorithm). 
 
 > "*Polyline encoding is a lossy compression algorithm that allows you to store a series of coordinates as a single string.*"
 
-This algorithm provides an efficient way to represent a series of points by encoding the start point, and then giving the next point by the difference from the first point, and so on. We can see the encoded polyline under `map.summary_polyline`
+It stores the starting point, then the difference between each point and the one before it. The encoded route is in `map.summary_polyline`.
 
 
 ```python
@@ -541,7 +540,7 @@ polyline_str
 
 
 
-Encoded, this seems like complete nonsense. But we can easily decode this using the [polyline](https://pypi.org/project/polyline/) python package .
+The [polyline](https://pypi.org/project/polyline/) Python package decodes it.
 
 
 ```python
@@ -567,7 +566,7 @@ route[:10]
 
 
 
-Success! These look like latitude-longitude pairs. Let's throw them into a geodataframe and plot it.
+The result is a list of latitude and longitude pairs, which I plotted with a GeoDataFrame.
 
 
 ```python
@@ -587,7 +586,7 @@ longest_run.plot();
     
 
 
-Well that looks about right! Lets throw it on a folium map.
+That looks right. Here it is on a folium map.
 
 
 ```python
@@ -610,11 +609,11 @@ m
 
 
 
-Fantastic. That is definitely the route I took. You can see that I went across the bridge and back. Clearly there is some sort of measurement error as it looks like I was running over the ocean around the middle of the bridge area. 
+This is the route I took, across the bridge and back. The line drifts over the water near the middle of the bridge, so there is some location error. 
 
-The down side with this geospatial information is that we dont have information about each ping, like we did in the last project. I would like to know how metrics like pace and elevation varied through out the run, but `longest_run` only has information about the run as a whole. 
+`longest_run` only describes the run as a whole. To see how pace and elevation changed along the way, I needed data for each point. 
 
-To get the information about each individual ping made while on my run, we have to use the [Streams](https://developers.strava.com/docs/reference/#api-Streams) endpoint of the Strava API.
+That comes from the [Streams](https://developers.strava.com/docs/reference/#api-Streams) endpoint of the Strava API.
 
 
 ```python
@@ -798,7 +797,7 @@ run
 
 
 
-That was easy! Now we already have a nice clean dataframe with speed already calculated, and latitude and longitude for each point explicitly handed to us. 
+This returns a DataFrame with the speed, latitude and longitude at each point. 
 
 
 ```python
@@ -811,7 +810,7 @@ run.altitude.plot();
     
 
 
-The altitude plot shows smaller spikes on the side (over fort mason and back) and the large spike in the middle (the golden gate bridge). It is pretty shocking how much the altitude changes across the bridge. 
+The small spikes at either end of the altitude plot are Fort Mason, on the way out and back. The large one in the middle is the Golden Gate Bridge. 
 
 
 ```python
@@ -824,7 +823,7 @@ run.grade_smooth.plot();
     
 
 
-This dataframe has a few new features. One is called `grade_smooth`, which I am guessing is the [rate of change of the altitude](https://en.wikipedia.org/wiki/Grade_(slope)), an approximation of the derivative. We can approximate this calculation ourselves using the pandas methods `.diff` to take the difference between consecutive values and then `.rolling()` to group up consecutive points and aggregate (in this case I took the running average). Mathematically speaking we are calculating the numerator of the [Difference Quotient](https://en.wikipedia.org/wiki/Difference_quotient), neglecting the denominator value by assuming the difference in how far I have ran between each point is roughly the same. 
+`grade_smooth` looks like the [slope of the route](https://en.wikipedia.org/wiki/Grade_(slope)). To check, I approximated it by taking the difference in altitude between points with `.diff()` and smoothing it with a rolling average. This assumes the points are about the same distance apart.
 
 
 ```python
@@ -837,13 +836,13 @@ run.altitude.diff(1).rolling(10).mean().plot();
     
 
 
-The two plots look nearly identitcal, so we are probably correct about what `grade_smooth` is.
+The two plots look nearly identical, so that’s probably what `grade_smooth` is.
 
-Recently I saw that Strava offered an interesting metric to paying users: [Grade Adjusted Pace](https://support.strava.com/en-us/articles/15402097-strava-training-glossary-for-running#h_b9567fafc5).
+Strava offers subscribers a related metric, [Grade Adjusted Pace](https://support.strava.com/en-us/articles/15402097-strava-training-glossary-for-running#h_b9567fafc5).
 
 > "*Grade Adjusted Pace estimates an equivalent pace when running on flat land, allowing the runner to compare hilly and flat runs more easily. Because running uphill requires extra effort, the Grade Adjusted Pace will be faster than the actual pace run. When running downhill, the Grade Adjusted Pace will be slower than the actual pace.*"
 
-Interesting... I wonder how much the grade I am running on actually affects my pace. Let's observe the relationship between `velocity_smooth` from `grade_smooth`. 
+To see how much grade affected my own speed, I compared `velocity_smooth` with `grade_smooth`. 
 
 
 ```python
@@ -868,7 +867,7 @@ sns.regplot(x="grade_smooth", y="velocity_smooth", data=run[run.moving]);
     
 
 
-There doesn't seem to be a particularly strong correlation between the two features. Lets take a deeper dive into the metrics with [Statsmodels](https://www.statsmodels.org/stable/index.html)
+The correlation doesn’t look strong. I fit a regression with [statsmodels](https://www.statsmodels.org/stable/index.html) to check.
 
 
 ```python
@@ -909,9 +908,11 @@ print(results.summary())
     [1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
 
 
-As one might expect, the coefficient for `grade_smooth` is negative, mean the higher the grade, the slower I usually run. However, the resulting $R^2$ is very low meaning that the grade I am running on explains very little of the variance in my pace. But, the low p-value lets us reject the null hypothesis that grade has no effect on my pace. In conclusion, the grade I am running on definitely negatively affects my pace, but not in a consistently predictable way. 
+The coefficient for `grade_smooth` is negative, so I tended to run slower on steeper climbs. The effect is statistically significant, but grade explains only about 1.5% of the variation in my speed. The points also come one after another in a single run and aren’t independent, so the p-value looks stronger than it should. 
 
-We can compute our own grade adjusted pace by compensating the real pace by how much we predict the grade to affect it.
+I used the regression to estimate my own grade-adjusted pace.
+
+**Correction:** The sign in this code is backwards. The predicted change should be subtracted, so that climbs come out faster than the actual pace, as in Strava’s definition. The adjusted line in the charts below uses the original code.
 
 
 ```python
@@ -941,7 +942,7 @@ ax.legend(prop={'size': 15});
     
 
 
-Although, when plotted together, there seems to be little difference between my actual pace and the grade adjusted pace.
+The adjustment is small, so the two lines are close together.
 
 
 ```python
@@ -974,4 +975,4 @@ ax.set_title('grade_adjusted_pace - velocity_smooth');
     
 
 
-Having been the one who actually did this run, I think the strong winds affected my pace much more than the grade I was running on (I happened to run on one of the windiest I have seen). It would be interesting to compare pace with wind speed data, but I am not sure where I would be able to find it at the granularity I would require (down to the location with speed and direction). 
+It was a very windy day, and I suspect the wind affected my pace more than the hills did. Testing that would take wind speed and direction at each point along the route, which I don’t have. 

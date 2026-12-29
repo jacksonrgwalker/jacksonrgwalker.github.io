@@ -1,28 +1,27 @@
 ---
 tags: ["monte carlo", "pure python", "simulation"]
-description: "Throw virtual darts at a square, count the ones that land inside a circle, and estimate π."
+description: "A Monte Carlo estimate of π using random darts thrown at a board."
 layout: project
 order_index: 6
 project_date: "Feb 2022"
 ---
 # Estimating Pi With Py
 
-[Github](https://github.com/jacksonrgwalker/pi-dart)
+[GitHub](https://github.com/jacksonrgwalker/pi-dart)
 
-Using the [Monte Carlo method](https://en.wikipedia.org/wiki/Monte_Carlo_method) (repeated random sampling to estimate some numerical result) we can estimate the value of $$\pi$$. To make it more fun, I wrote the code to match the classic heuristic example: throwing darts at a dart board. 
+Using the [Monte Carlo method](https://en.wikipedia.org/wiki/Monte_Carlo_method), which uses repeated random sampling, we can estimate the value of $$\pi$$. I wrote the code around the classic example of throwing darts at a dart board. 
 
-### How does one estimate $$\pi$$ with darts? 
-Imagine we have a round dart board hung up on a wall, with a square backdrop no longer than the length of the round dart board. Suppose you were able to throw darts at this board such that the dart *always* landed within the square, whether or not on the dart board. 
+### How it works 
+Imagine a round dart board on a square backdrop that’s exactly as wide as the board. Every dart lands at a random spot in the square, but not always on the board. 
 
 ![dart board](https://www.i2clipart.com/cliparts/e/d/b/2/clipart-dartboard-256x256-edb2.png)
 
-Each time you throw a dart, you know whether or not it made it in on to the board.
-If we throw *a lot* of darts, then we can **estimate the area of the dart board** by taking the proportion of darts that landed on the board divided by the total number of darts thrown. This estimate gets better as more darts are thrown. If we can **estimate the area of the circular board**, and we can measure the radius, then using the formula for the area of a circle, we can estimate $$\pi$$.
+After enough throws, the share of darts that hit the board is close to the share of the square that the board covers. Multiply that share by the area of the square to estimate the area of the board. With the radius, the formula for the area of a circle then gives an estimate of $$\pi$$. The estimate tends to improve with more darts.
 
 $$A = \pi r^2 \rightarrow  \pi = A/r^2$$
  
 
-Instead of having to throw darts all day, we can have python throw them for us! I wrote a [small python script](https://github.com/jacksonrgwalker/pi-dart/blob/main/darts.py) that let's us play with darts (random points) on a board (the unit circle) with a backdrop (the unit square)
+I wrote a [small Python script](https://github.com/jacksonrgwalker/pi-dart/blob/main/darts.py) that throws darts (random points) at a board (the unit circle) with a backdrop (a 2×2 square).
 
 
 ```python
@@ -30,7 +29,7 @@ import random
 random.seed(42) #set seed to get determined results
 ```
 
-We can create a dart, and throw it at the board. It will land in a random spot. 
+Throw one dart, and it lands in a random spot. 
 
 
 ```python
@@ -61,7 +60,7 @@ my_dart.distance_from_origin()
 
 
 
-We can also make a lot of darts and throw them all at the same time...
+Or throw many at once.
 
 
 ```python
@@ -101,7 +100,7 @@ area_of_unit_circle_estimate = circle_proportion_of_square * area_of_unit_square
     Wall time: 549 ms
     
 
-Since the area of circle with radius $$r$$ is given by $$\pi r^2 $$, our estimate for $$\pi$$ is the just the area of the unit circle, where the radius is $$1$$
+The area of a circle is $$\pi r^2 $$ and the radius here is $$1$$, so the estimated area is also the estimate of $$\pi$$.
 
 
 ```python
@@ -112,7 +111,7 @@ print(f'The estimate for pi is {pi_estimate}')
     The estimate for pi is 3.140128
     
 
-Here is a plot of all of our dart throws. The ones that landed on the board are yellow, the others are purple. 
+In this plot of every throw, darts that hit the board are yellow and the rest are purple. 
 
 
 ```python
@@ -128,7 +127,7 @@ plt.show()
     
 
 
-If we really wanted to speed things up, we can use library like `numpy`.
+NumPy makes this much faster.
 
 
 ```python
@@ -154,4 +153,4 @@ print(f'The estimate for pi is {pi_estimate}')
     Wall time: 5.98 ms
     
 
-Wow! This is around 100x faster than my own vanilla implementation.
+This ran about 90 times faster than my pure Python version.

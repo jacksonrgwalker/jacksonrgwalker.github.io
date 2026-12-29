@@ -3,40 +3,36 @@ tags: ["Puzzles", "Word Games"]
 layout: game
 art: subtext
 play_url: https://subtext.jwalk.io/
-description: "A word game for two. Every guess you make is also a clue for your partner."
+description: "A cooperative word game for two, where every guess is also a clue."
 title: "Subtext"
 order_index: 16
 project_date: "Dec 2026"
 pinned: true
 ---
 
-You and a friend each have a secret word. Take turns sending a single word that doubles as a guess at theirs and a clue to yours.
+You and a friend each have a secret word. You take turns sending a single word, which is both a guess at their secret and a clue to yours.
 
-Each guess replaces your last one. To win, you both have to be right at the same time, before you run out of turns.
+Each guess replaces your last one. You win if you’re both right at the same time before you run out of turns.
 
-Playing solo? Try a practice round with an AI teammate.
+You can also practice with an AI teammate.
 
 <!-- case study -->
 
-## How I built the AI teammate
+## Building the AI teammate
 
-### The problem
+The teammate has to work out whether each word is a clue, a guess or both, then reply with one useful word. It sees only what a person in its seat would see: its own word, the exchange so far and the turn count. Your secret is never sent to the model.
 
-Every word in Subtext could be a clue, a guess or both. A good teammate has to work out which one you meant, then answer with a single word that helps. It also has to play fair, without knowing your secret.
+Each turn takes one model call. The model returns the words it reads as your clues, its best guesses at your secret and possible clues for its own. Code then picks the move, skipping illegal words and guesses the exchange has already ruled out.
 
-### The approach
+### Choosing a model
 
-The teammate sees only what a person in its seat would see. It gets its own word, the exchange so far and the turn count. Your secret never goes to the model.
-
-Each turn takes one model call. The model returns a private plan with the words it reads as your clues, its best guesses at your secret and new clues for its own. Then ordinary code picks the move. It skips illegal words and guesses the exchange has already ruled out, and it decides when to guess and when to help you.
-
-To choose the model, I built a test with three parts:
+I tested models on three things:
 
 - 24 positions from different points in a game, each with a set of acceptable moves
 - 12 full games with a scripted partner
 - 8 games picked up after a wrong guess or a change of direction
 
-I screened ten combinations of model and reasoning effort on the positions. The two cheaper ones that passed all 24 went up against GPT-5.4, which ran the Easy level at the time, with every case played three times.
+I screened ten combinations of model and reasoning effort on the positions. Two cheaper ones passed all 24, so I compared them with GPT-5.4, which ran the Easy level at the time. Every case was played three times.
 
 | | GPT-5.4 | GPT-6.1 Sol | GPT-6.1 Terra |
 | --- | ---: | ---: | ---: |
@@ -49,16 +45,10 @@ I screened ten combinations of model and reasoning effort on the positions. The 
 
 \* Leaves out the failed requests, which reported no usage.
 
-### The tradeoffs
+I chose Sol. It matched GPT-5.4’s 36 wins at an estimated 54% lower cost per game, and its 95th percentile response time fell from 9.55 to 5.02 seconds. Terra was faster and cheaper, but five of its requests timed out.
 
-**Reliable over cheapest.** Terra was the fastest and cost less than half as much as Sol. It also timed out five times, and I counted each one as a miss. I chose Sol.
+Easy, Medium and Hard all use the same model and strategy. Only the secret words get harder.
 
-**One good teammate at every level.** Easy, Medium and Hard use the same model and the same strategy. The secret words get harder. The teammate doesn’t get worse.
+### Limits of the test
 
-**A partner who follows a script.** The scripted partner makes games cheap to repeat, but it only knows a fixed set of words. It missed “haystack” as a clue for “needle” three times. It can also be much easier to play with than a person, so a perfect score here only goes so far.
-
-### The result
-
-Sol matched GPT-5.4’s 36 wins at an estimated 54% lower cost per game. Its slowest responses got quicker too, with the 95th percentile falling from 9.55 to 5.02 seconds.
-
-Those 36 games are 12 setups played three times each, and the costs come from token counts and list prices. That was enough to pick a model. It doesn’t tell me how often the teammate wins with real people.
+The 36 games are 12 setups played three times each, and the costs are estimates from token counts and list prices. The scripted partner knows a fixed set of words and can be easier to play with than a person. The results were enough to choose a model, but they don’t show how often the teammate wins with real people.

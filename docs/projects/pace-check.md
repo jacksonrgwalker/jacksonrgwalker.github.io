@@ -1,19 +1,19 @@
 ---
 tags: ["python", "running", "strava", "maps", "analysis"]
-description: "I mapped my Strava data to see where my pace, elevation, and heart rate changed along a run."
+description: "An interactive map of my pace, elevation and heart rate on a run, made from Strava data."
 layout: project
 order_index: 1
-project_date: "Mar 2020"
+project_date: "May 2020"
 ---
 # Pace Check
 
-#### A brief analysis of one of my runs tracked with the Strava App
+#### Mapping one of my Strava runs
 
-If you're a runner or cyclist, you probably use the mobile app [Strava](https://www.strava.com/) to track your workouts and analyze how you did. I'm a big fan of the app, but was disapointed to hear that they [recently took away a few features](https://www.dcrainmaker.com/2020/05/strava-leaderboard-reduces.html) for free, non-subscribing users. Even before that, free users had limited access to the workout analyses.
+I use [Strava](https://www.strava.com/) to track my runs. In May 2020, it [moved some features](https://www.dcrainmaker.com/2020/05/strava-leaderboard-reduces.html) behind a subscription, and free users already had limited access to workout analysis.
 
-As users are legally entitled to access all data collected about them via the [CCPA](https://en.wikipedia.org/wiki/California_Consumer_Privacy_Act), I figured can analyze my own workouts!
+Strava lets you export your own data, so I decided to analyze a run myself.
 
-Here is a brief example of a simple analysis- the goal being to create an interactive map where I can see my pace and other running metrics at different points along my run. 
+The goal is an interactive map that shows my pace and other metrics at different points along the run. 
 
 
 ```python
@@ -28,11 +28,11 @@ import matplotlib.pyplot as plt
 import datetime
 ```
 
-Excersize data can be downloaded from the [Strava Website](https://support.strava.com/en-us/articles/15401919-how-do-i-export-my-strava-data). I have already downloaded a GPX file of one of my runs.
+You can download your data from the [Strava website](https://support.strava.com/en-us/articles/15401919-how-do-i-export-my-strava-data). This example uses the GPX file for one run.
 
-A [GPX file](https://en.wikipedia.org/wiki/GPS_Exchange_Format) is a geospatial file type, organized with an XML schema. I like to think of these as a file type that might be used by a GPS device: usually it has a start, an end, and intermediate points which are connected by line segments.
+A [GPX file](https://en.wikipedia.org/wiki/GPS_Exchange_Format) is an XML format for GPS data. For a run, it holds a series of recorded points and the line that connects them.
 
-The GPX file had multiple layers, which we can read using the python library [Fiona](https://github.com/Toblerity/Fiona)
+The file has multiple layers, which the Python library [Fiona](https://github.com/Toblerity/Fiona) can list.
 
 
 ```python
@@ -48,11 +48,11 @@ fiona.listlayers(path)
 
 
 
-Once we know what layers we need, we can read in the geospatial data with [geopandas](https://geopandas.org/). 
+[GeoPandas](https://geopandas.org/) can then read the layers we need. 
 
-Here I am reading in a geodataframe called `run` which is a linestring- the line drawn tracking where I ran.
+`run` is a GeoDataFrame with a single line that traces the route.
 
-The second geodataframe is `pings` which contains the recorded points that comprise my run- these contain more information than just the path I took.
+`pings` holds the recorded points, which include more than just location.
 
 
 ```python
@@ -260,7 +260,7 @@ pings
 
 
 
-By playing around with the fields, we can surmise that `pings.ele` is my elevation at the time the ping was recorded.
+`pings.ele` is my elevation when each point was recorded. GPX files store it in meters, so the “ft” label on this chart is wrong.
 
 
 ```python
@@ -275,12 +275,12 @@ plt.xlabel('Ping');
     
 
 
-On this run I went up and down one very steep hill, and passed it on my way back home. We can clearly see that in this plot.  
-(For my fellow San Franciscans, this is the big hill by Fort Mason).
+The two peaks are the same steep hill, once on the way out and once on the way home.  
+It’s the hill by Fort Mason in San Francisco.
 
-The field `pings.gpxtpx_TrackPointExtension` confused me at first- but after a quick google search I learned that this is just the GPX markup for heart rate!
+The field `pings.gpxtpx_TrackPointExtension` contains the GPX markup for heart rate.
 
-We can easily extract the numerical values from the string field with regex
+A regular expression extracts the number.
 
 
 ```python
@@ -300,7 +300,7 @@ plt.xlabel('Ping');
     
 
 
-Now lets plot the geospatial data from the GPX file.
+Next, I plotted the geospatial data.
 
 
 ```python
@@ -314,7 +314,7 @@ plt.axis('off');
     
 
 
-As you can see, the `run` geodataframe is just a long line.
+`run` is one long line.
 
 
 ```python
@@ -328,16 +328,18 @@ plt.axis('off');
     
 
 
-Where as `pings` are a bunch of points- the dots that connect `run`.
+`pings` are the points along it.
 
-`pings` has information about elevation, heart rate, date + time, and location. But it doesn't have any field for pace or speed. If we want to inlcude pace in the final map, then we will need to calculate it between each point in `pings`.
+`pings` has elevation, heart rate, time and location, but no pace or speed. To include pace in the final map, we need to calculate it between points.
 
 $$distance = rate \times time \ \ \ \ \rightarrow \ \ \ \  rate = \frac{distance}{time}$$ 
 
-We can calculate $time$ from the `time` field in `pings` by taking the time difference between each ping. We can calculate $distance$ from the `geometery` field in `pings` by taking the spatial difference between each ping. By dividing the two, we get $rate$, which is my running pace between each point. Ideally, this should be in Minutes Per Mile. 
+The `time` field gives the time between points, and the `geometry` field gives the distance. Dividing time by distance gives pace, which I want in minutes per mile. 
 
 
-Currently, the spatial information in the GPX file is encoded in latitude, longitude format (more specifically, [WGS 1984](https://en.wikipedia.org/wiki/World_Geodetic_System), a.k.a. [EPSG:4326](https://epsg.io/4326)). The unit of measurement is **decimal degrees**, which can not be trivially transformed into a usual unit of euclidean distance, like we can between for example, meters and feet (see [Haversine Distance](https://en.wikipedia.org/wiki/Haversine_formula#:~:text=The%20haversine%20formula%20determines%20the,and%20angles%20of%20spherical%20triangles.)). Before we calculate the distance between each ping, we need to transform our geogrpahic projection to one which uses meters as a unit of measurement, like [EPSG:3857](https://epsg.io/3857), which is similar to the [Mercator projection](https://www.businessinsider.com/mercator-projection-v-gall-peters-projection-2013-12).
+The coordinates are in latitude and longitude ([WGS 84](https://en.wikipedia.org/wiki/World_Geodetic_System), or [EPSG:4326](https://epsg.io/4326)), measured in **decimal degrees**. Degrees don’t convert to meters by a fixed amount, so I projected the points to [EPSG:3857](https://epsg.io/3857), a version of the [Mercator projection](https://en.wikipedia.org/wiki/Mercator_projection) with units in meters.
+
+**Correction:** Mercator stretches distances away from the equator, by about 27% in San Francisco. The distances below are too long by that much, and the paces here and on the map look faster than I really ran. A pace shown as 7:00 per mile was closer to 8:50. A local projection such as [UTM zone 10N](https://epsg.io/32610) would fix this.
 
 
 ```python
@@ -409,7 +411,7 @@ pings.seconds_past.describe()
 
 
 
-Right now, our distance is in terms of meters, and our time is in seconds, but we want this to be in terms of minutes per mile.
+Distance is now in meters and time is in seconds, so both need converting to get minutes per mile.
 
 $$\frac{seconds}{meters}  \rightarrow \frac{minutes}{mile} $$
 
@@ -435,7 +437,7 @@ plt.xlabel('Ping');
     
 
 
-By looking at the pace plot, there is a very large spike between ping number 800 and 1000. I don't remember slowing down this much - it must be a some type of measurement error. Let's take a closer look at the data... 
+There’s a large spike in pace between points 800 and 1000. I didn’t remember slowing down that much, so I suspected a measurement error. 
 
 
 ```python
@@ -539,7 +541,7 @@ pings[pings.pace>20]
 
 
 
-These are the 4 pings that make up the anomoly. Nothing seems glaringly problematic. Lets see where these points lie on the geospatial plot.
+These four points make up the spike. Nothing in the data looks wrong, so I checked where they fall on the route.
 
 
 ```python
@@ -573,13 +575,11 @@ plt.axis('off');
     
 
 
-After looking at where the anomaly happend (the green dots in the blue circle- the Marina Green), I remembered that I answered a phone call in the middle of my run and stopped moving for a few seconds! Looks like this was not a measurement error after all.
+They’re at the Marina Green, shown by the green dots in the blue circle. I had stopped there for a few seconds to answer a phone call, so it wasn’t a measurement error.
 
-Lets keep moving forward to make the interactive map.
+I made the interactive map with [folium](https://python-visualization.github.io/folium/).
 
-Now to make the interactive map using [folium](https://python-visualization.github.io/folium/).
-
-To color each line segment by my running pace, I use a [branca](https://github.com/python-visualization/branca) colormap.
+To color each line segment by pace, I used a [branca](https://github.com/python-visualization/branca) colormap.
 
 
 ```python
@@ -601,9 +601,9 @@ pace_cm
 
 
 
-Remember: lower pace value = running faster = hotter color
+A lower number means a faster pace and a warmer color.
 
-On the tooltip of the map, we want to have the pace be in the %Minutes:%seconds per mile format, instead of a decimal number of minutes. This `strformatpace` function makes it easy to do that. 
+The map’s tooltip shows pace as minutes and seconds instead of a decimal. `strformatpace` handles the conversion. 
 
 
 ```python

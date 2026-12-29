@@ -1,7 +1,7 @@
 ---
 title: SquiggleDraw
 tags: ["vectorizing", "pen plotting", "art"]
-description: "Turn your photo into wavy lines a pen plotter can draw. Save it as an SVG or PNG."
+description: "Turns a photo into wavy lines a pen plotter can draw."
 layout: default
 order_index: 8
 project_date: "Feb 2022"
@@ -15,7 +15,7 @@ art: squiggledraw
   <header>
     <div>
       <h1>{% include project-art.html art=page.art %} SquiggleDraw</h1>
-      <p>Turn a photo into a pen drawing, one wavy line at a time.</p>
+      <p>Turn a photo into wavy lines a pen plotter can draw.</p>
     </div>
     <div class="sq-upload" hidden>
       <input id="photo-file" type="file" accept="image/*" hidden>
@@ -95,10 +95,10 @@ art: squiggledraw
 
   <section class="sq-story">
     <div>
-      <h2>From pixels to ink</h2>
-      <p>My <a href="https://www.youtube.com/watch?v=5492ZjivAQ0">AxiDraw V3</a> can move a pen across a sheet of paper. A photo of my dog, <a href="/gus">Gus</a>, is a grid of pixels. How do I turn one into a set of lines the other can draw?</p>
-      <p>I shrink the photo to a grid of gray squares. Each row becomes one continuous line. Over the bright parts of Gus’s pillow, the pen barely wiggles. In the shadows, it makes taller, tighter waves that leave more ink on the page.</p>
-      <p>Try turning down the line count to see the individual waves. The SVG has a separate path for each row, ready for a pen plotter.</p>
+      <h2>How it works</h2>
+      <p>My <a href="https://www.youtube.com/watch?v=5492ZjivAQ0">AxiDraw V3</a> is a pen plotter, so it draws lines rather than pixels. To plot a photo, like this one of my dog, <a href="/gus">Gus</a>, I first have to turn it into lines.</p>
+      <p>I shrink the photo to a grid of gray squares and draw each row as one continuous line. The line stays nearly flat where the photo is bright. Where it’s dark, the waves get taller and closer together, which puts more ink on the page.</p>
+      <p>Lower the line count to see the individual waves. The SVG has a separate path for each row, ready for a pen plotter.</p>
       <p>I wrote the <a href="https://github.com/jacksonrgwalker/PySquiggleDraw">original Python version</a> after seeing <a href="https://github.com/gwygonik/SquiggleDraw">SquiggleDraw in Processing</a>. You can still see my first drawings of <a href="{% link assets/img/PySquiggleDraw/PySquiggleDraw_10_0.svg %}">Gus</a> and <a href="{% link assets/img/PySquiggleDraw/PySquiggleDraw_12_0.svg %}">Joseph Fourier</a>.</p>
       <details>
         <summary>Draw Gus in Python</summary>

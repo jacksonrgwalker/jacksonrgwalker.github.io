@@ -2,7 +2,7 @@
 tags: ["javascript", "cellular automata", "simulation"]
 layout: default
 bootstrap: true
-description: "Set a fleet of gliders in motion or see what survives on a random grid."
+description: "Conway’s Game of Life with adjustable speed and grid size."
 title: "Game of Life"
 order_index: 4
 project_date: "Mar 2021"
@@ -27,16 +27,16 @@ project_date: "Mar 2021"
       <div class="modal-body">
 
         <p>This is an implementation of <a class="gol" href="https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life">Conway's Game of Life.</a></p>
-        <p>The <em>Game of Life</em> takes place in a square grid. Cells in the grid are either <em>alive</em> (yellow) or <em>dead</em> (white). Every cell interacts with its eight neighbours, which are the cells that are horizontally, vertically, or diagonally adjacent. At each step in time, the following transitions occur:</p>
+        <p>The <em>Game of Life</em> takes place in a square grid. Cells in the grid are either <em>alive</em> (yellow) or <em>dead</em> (white). Every cell interacts with its eight neighbors, which are the cells that are horizontally, vertically, or diagonally adjacent. At each step in time, the following transitions occur:</p>
         <ol>
-        <li>Any live cell with fewer than two live neighbours dies, as if by underpopulation.</li>
-        <li>Any live cell with two or three live neighbours lives on to the next generation.</li>
-        <li>Any live cell with more than three live neighbours dies, as if by overpopulation.</li>
-        <li>Any dead cell with exactly three live neighbours becomes a live cell, as if by reproduction.</li>
+        <li>Any live cell with fewer than two live neighbors dies, as if by underpopulation.</li>
+        <li>Any live cell with two or three live neighbors lives on to the next generation.</li>
+        <li>Any live cell with more than three live neighbors dies, as if by overpopulation.</li>
+        <li>Any dead cell with exactly three live neighbors becomes a live cell, as if by reproduction.</li>
         </ol>
-        <p>The controls allow you to change how the game functions. For example, you can change the speed between time steps to make the game run faster or slower.&nbsp;</p>
-        <p>After time, the board will reach a periodic state where the cells reach a repeating (or frozen) state.</p>
-        <p>Interesting patterns can evolve given the right initial conditions. For example, <em><a class="gol" href="https://en.wikipedia.org/wiki/Glider_(Conway%27s_Life)">gliders</a></em> are a type of <em><a class="gol" title="Spaceship (cellular automaton)" href="https://en.wikipedia.org/wiki/Spaceship_(cellular_automaton)">spaceship</a></em>, which translate themselves across the grid endlessly.</p>
+        <p>Use the controls to change the speed, the size of the grid and whether opposite edges connect.</p>
+        <p>Eventually, the board freezes or starts repeating.</p>
+        <p>Some starting patterns keep moving. <em><a class="gol" href="https://en.wikipedia.org/wiki/Glider_(Conway%27s_Life)">Gliders</a></em> are a type of <em><a class="gol" title="Spaceship (cellular automaton)" href="https://en.wikipedia.org/wiki/Spaceship_(cellular_automaton)">spaceship</a></em>, a pattern that travels across the grid.</p>
 
 
       </div>
