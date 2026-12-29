@@ -1,0 +1,93 @@
+@media (max-width: 68rem) {
+  .wrap { width: 91%; }
+  .project-grid { column-gap: 1.25rem; }
+  .portfolio .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .about, .contact, .game { gap: 5%; }
+}
+
+@media (max-width: 52rem) {
+  .site-header nav { min-height: 4.5rem; }
+  .about, .contact, .game {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2rem;
+    max-width: 35rem;
+    margin: auto;
+  }
+  .intro {
+    grid-template-columns: 2fr 1fr;
+    h1 { font-size: 7.65vw; }
+    p { margin-bottom: 1.25rem; }
+  }
+  .selected { padding-top: 1.5rem; }
+  .section-heading { margin-bottom: 1.125rem; }
+  .project-card h3 { font-size: 1.25rem; }
+  .gallery { columns: 2; }
+  .contact > img, .game .project-art {
+    grid-row: 1;
+    justify-self: start;
+    width: 4.5rem;
+  }
+  .contact .email { font-size: clamp(1rem, 5.8vw, 1.65rem); }
+}
+
+@media (max-width: 40rem) {
+  .wrap { width: 89%; }
+  .site-header {
+    nav { gap: 4.5vw; font-size: .925rem; min-height: 4.25rem; }
+    .brand { font-size: 1.2rem; gap: .25rem; }
+    .resume-link { display: none; }
+  }
+  .site-header #logo { width: 2.1rem; }
+  .site-footer {
+    flex-direction: column-reverse;
+    gap: .5rem;
+    padding: 1.125rem 0 1.75rem;
+    font-size: .875rem;
+    nav { gap: 5vw; }
+    .footer-resume { display: inline-flex; }
+  }
+  .actions { gap: .85rem; }
+  .button { padding: .8rem 1rem; font-size: .95rem; gap: .5rem; }
+  .social-links a { width: 2.6rem; }
+  .social-links svg { width: 1.35rem; height: 1.35rem; }
+  .intro {
+    grid-template-columns: 1fr;
+    padding: 2rem 0 2.5rem;
+    #logo {
+      grid-row: 1;
+      width: 5.5rem;
+      justify-self: start;
+      margin: 0 0 1rem -.5rem;
+    }
+    h1 { font-size: 11.2vw; margin-bottom: 1rem; }
+  }
+  .section-heading {
+    gap: .25rem;
+    h2 { font-size: clamp(1.2rem, 5.9vw, 1.8rem); }
+    .text-link { font-size: .875rem; gap: .25em; }
+  }
+  .project-grid, .portfolio .project-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .project-card {
+    padding: .5rem 0 1.5rem 3.75rem;
+    + .project-card { border-top: 1px solid $rule; padding-top: 1.5rem; }
+    .project-art { position: absolute; left: 0; width: 2.75rem; margin: 0; }
+    h3 { font-size: 1.3rem; justify-content: space-between; }
+    p { margin-top: .35rem; }
+  }
+  .archive {
+    article { grid-template-columns: 1fr auto; }
+    span.project-meta { grid-column: 1 / -1; margin-bottom: .55rem; font-size: .9rem; }
+  }
+  .gallery { columns: 1; }
+}
+
+@media (max-width: 23rem) {
+  .site-header nav { gap: 3vw; font-size: .85rem; }
+  .actions { gap: .4rem; }
+  .intro .button { padding-inline: .65rem; }
+  .social-links a { width: 2.4rem; }
+  .section-heading .text-link { font-size: .8rem; }
+}

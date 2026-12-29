@@ -1,0 +1,17 @@
+#periodicStateBlinker {
+  visibility: hidden;
+}
+
+#myCanvas {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: auto;
+  background: white;
+}
+
+#speedRange::-webkit-slider-thumb { background: #ffc107; }
+#speedRange::-moz-range-thumb { background: #ffc107; }
+#toroidalToolTip { padding: 0 .4rem; }
+.gol { text-decoration: underline; text-decoration-color: #ffc107; }
+.btn-outline-warning { color: #624900; }

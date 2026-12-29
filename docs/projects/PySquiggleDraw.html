@@ -1,0 +1,138 @@
+---
+title: SquiggleDraw
+tags: ["vectorizing", "pen plotting", "art"]
+description: "Turn your photo into wavy lines a pen plotter can draw. Save it as an SVG or PNG."
+layout: default
+order_index: 8
+project_date: "Feb 2022"
+pinned: true
+art: squiggledraw
+---
+
+<link rel="stylesheet" href="{% link assets/css/squiggledraw.css %}">
+
+<div class="squiggle">
+  <header>
+    <div>
+      <h1>{% include project-art.html art=page.art %} SquiggleDraw</h1>
+      <p>Turn a photo into a pen drawing, one wavy line at a time.</p>
+    </div>
+    <div class="sq-upload" hidden>
+      <input id="photo-file" type="file" accept="image/*" hidden>
+      <button type="button" class="button" id="choose-photo" aria-describedby="privacy">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>
+        Choose photo
+      </button>
+      <span id="privacy">Photos stay on your device.</span>
+    </div>
+  </header>
+
+  <noscript>Turn on JavaScript to make your own drawing.</noscript>
+  <p id="photo-error" role="alert"></p>
+  <div class="sq-studio" hidden>
+    <section class="sq-preview" aria-label="Preview">
+      <div class="sq-row">
+        <div class="sq-view" role="group" aria-label="Preview mode">
+          <button type="button" id="show-drawing" aria-pressed="true">Drawing</button>
+          <button type="button" id="show-original" aria-pressed="false">Original</button>
+        </div>
+        <button type="button" id="use-gus" hidden>Use Gus</button>
+        <button type="button" id="enlarge" aria-label="Enlarge preview" title="Enlarge preview" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></svg>
+        </button>
+      </div>
+      <div class="sq-paper">
+        <img id="original" src="/assets/img/gus/gus%20(11).JPG" alt="Gus asleep with his head on a pillow" hidden>
+        <img id="drawing" alt="Gus drawn in wavy lines" hidden>
+        <span role="status" id="photo-status">Drawing Gus…</span>
+      </div>
+    </section>
+
+    <form id="pen-settings" autocomplete="off">
+      <div class="sq-row">
+        <h2>Settings</h2>
+        <button id="reset-pen" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>
+          Reset
+        </button>
+      </div>
+      <label for="lines" class="sq-row">Lines <output for="lines"></output></label>
+      <input id="lines" name="lines" type="range" min="20" max="160" value="112">
+      <label for="amplitude" class="sq-row">Wave height <output for="amplitude"></output></label>
+      <input id="amplitude" name="amplitude" type="range" min="5" max="100" step="5" value="45" data-unit="%">
+      <label for="frequency" class="sq-row">Frequency <output for="frequency"></output></label>
+      <input id="frequency" name="frequency" type="range" min="2" max="8" value="5">
+      <label for="contrast" class="sq-row">Contrast <output for="contrast"></output></label>
+      <input id="contrast" name="contrast" type="range" min="0" max="25" value="4" data-unit="%">
+      <label for="stroke" class="sq-row">Pen width <output for="stroke"></output></label>
+      <input id="stroke" name="stroke" type="range" min="0.05" max="0.5" step="0.05" value="0.35" data-unit=" mm">
+      <div class="sq-row" role="radiogroup" aria-labelledby="ink-label">
+        <span id="ink-label">Ink</span>
+        <div class="sq-inks">
+          {% assign colors = "Black:191916,Blue:2346b4,Teal:087565,Red:c54529,Purple:7941a2" | split: "," %}
+          {% for color in colors %}
+          {% assign ink = color | split: ":" %}
+          <label title="{{ ink[0] }}">
+            <input class="sr-only" name="ink" type="radio" value="#{{ ink[1] }}" aria-label="{{ ink[0] }}" {% if forloop.first %}checked{% endif %}>
+            <span style="background-color: #{{ ink[1] }}"></span>
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="sq-download">
+        <button type="button" id="save-svg" class="button" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+          Download SVG
+        </button>
+        <button type="button" id="save-png" aria-label="Download PNG" title="Download PNG" disabled>PNG</button>
+      </div>
+    </form>
+  </div>
+  <dialog id="large-preview" aria-label="Enlarged preview">
+    <button type="button" aria-label="Close preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    <div><img alt=""></div>
+  </dialog>
+
+  <section class="sq-story">
+    <div>
+      <h2>From pixels to ink</h2>
+      <p>My <a href="https://www.youtube.com/watch?v=5492ZjivAQ0">AxiDraw V3</a> can move a pen across a sheet of paper. A photo of my dog, <a href="/gus">Gus</a>, is a grid of pixels. How do I turn one into a set of lines the other can draw?</p>
+      <p>I shrink the photo to a grid of gray squares. Each row becomes one continuous line. Over the bright parts of Gus’s pillow, the pen barely wiggles. In the shadows, it makes taller, tighter waves that leave more ink on the page.</p>
+      <p>Try turning down the line count to see the individual waves. The SVG has a separate path for each row, ready for a pen plotter.</p>
+      <p>I wrote the <a href="https://github.com/jacksonrgwalker/PySquiggleDraw">original Python version</a> after seeing <a href="https://github.com/gwygonik/SquiggleDraw">SquiggleDraw in Processing</a>. You can still see my first drawings of <a href="{% link assets/img/PySquiggleDraw/PySquiggleDraw_10_0.svg %}">Gus</a> and <a href="{% link assets/img/PySquiggleDraw/PySquiggleDraw_12_0.svg %}">Joseph Fourier</a>.</p>
+      <details>
+        <summary>Draw Gus in Python</summary>
+        <p>With the Python dependencies installed, run this in the <a href="https://github.com/jacksonrgwalker/PySquiggleDraw/tree/main/PySquiggleDraw">folder containing <code>gus.jpg</code></a>. These are the settings I used for the original drawing.</p>
+        <pre><code>from squiggledraw import SquiggleDrawer
+
+drawer = SquiggleDrawer()
+drawer.prep_image(
+    fname="gus.jpg",
+    contrast_cutoff=4,
+    downsample_amount=16,
+)
+drawer.calculate_squiggles(
+    max_wave_num=5,
+    wave_num_threshold=1.2,
+    max_amplitude=2,
+    amp_threshold=1,
+    resolution=20,
+)
+drawer.render_squiggles(
+    width_in_inches=8.5,
+    height_in_inches=11,
+    border_in_inches=0.5,
+    line_width=0.2,
+    rgb=(0, 0, 0),
+)
+drawer.save_squiggle_image("gus.svg")</code></pre>
+      </details>
+    </div>
+    <figure>
+      <img src="{% link assets/img/PySquiggleDraw/fourier_drawn.jpg %}" alt="Finished pen plot of Joseph Fourier" width="3024" height="4032" loading="lazy">
+      <figcaption>Joseph Fourier, drawn in sine waves.</figcaption>
+    </figure>
+  </section>
+</div>
+
+<script type="module" src="{% link assets/js/squiggledraw/app.js %}"></script>

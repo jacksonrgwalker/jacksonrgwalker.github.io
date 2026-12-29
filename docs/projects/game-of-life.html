@@ -1,0 +1,147 @@
+---
+tags: ["javascript", "cellular automata", "simulation"]
+layout: default
+bootstrap: true
+description: "Set a fleet of gliders in motion or see what survives on a random grid."
+title: "Game of Life"
+order_index: 4
+project_date: "Mar 2021"
+---
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js" integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf" crossorigin="anonymous"></script>
+
+
+<link rel="stylesheet" href="{% link assets/css/gol.css %}">
+
+<h1>Game of Life</h1>
+
+
+<!-- Modal -->
+<div class="modal fade" id="infoModal" tabindex="-1" aria-labelledby="infoModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="infoModalLabel">How does it work?</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+
+        <p>This is an implementation of <a class="gol" href="https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life">Conway's Game of Life.</a></p>
+        <p>The <em>Game of Life</em> takes place in a square grid. Cells in the grid are either <em>alive</em> (yellow) or <em>dead</em> (white). Every cell interacts with its eight neighbours, which are the cells that are horizontally, vertically, or diagonally adjacent. At each step in time, the following transitions occur:</p>
+        <ol>
+        <li>Any live cell with fewer than two live neighbours dies, as if by underpopulation.</li>
+        <li>Any live cell with two or three live neighbours lives on to the next generation.</li>
+        <li>Any live cell with more than three live neighbours dies, as if by overpopulation.</li>
+        <li>Any dead cell with exactly three live neighbours becomes a live cell, as if by reproduction.</li>
+        </ol>
+        <p>The controls allow you to change how the game functions. For example, you can change the speed between time steps to make the game run faster or slower.&nbsp;</p>
+        <p>After time, the board will reach a periodic state where the cells reach a repeating (or frozen) state.</p>
+        <p>Interesting patterns can evolve given the right initial conditions. For example, <em><a class="gol" href="https://en.wikipedia.org/wiki/Glider_(Conway%27s_Life)">gliders</a></em> are a type of <em><a class="gol" title="Spaceship (cellular automaton)" href="https://en.wikipedia.org/wiki/Spaceship_(cellular_automaton)">spaceship</a></em>, which translate themselves across the grid endlessly.</p>
+
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-warning" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal End -->
+
+<div class="row g-3 mt-1 align-items-center justify-content-evenly">
+
+  <div class="col-12 col-lg-5">
+
+    <div class="card mx-auto p-3" style="max-width: 28rem;">
+      <h3 class="card-title">Controls</h3>
+
+
+      <div class="mt-1 mb-2 row g-3">
+        <div class="col-auto">
+          <label for="speedRange" class="form-label">Speed</label>
+        </div>
+        <div class="col">
+          <input type="range" class="form-range" min="0" max="975" step="1" id="speedRange">
+        </div>
+      </div>
+
+      <div id="toggleGroup" class="mt-2 mb-2">
+        <div class="form-check form-switch switch-warning">
+          <input class="form-check-input" data-onstyle="warning" type="checkbox" id="showNumbersButton">
+          <label class="form-check-label" for="showNumbersButton">Show neighbor count</label>
+        </div>
+
+        <div class="form-check form-switch switch-warning">
+          <input onchange="updateIsToroidalGridButton()" class="form-check-input" data-onstyle="bg-warning" type="checkbox" id="isToroidalGridButton">
+          <label class="form-check-label" for="isToroidalGridButton">Disable toroidal array</label>
+          <button style="font-family: 'Courier New', monospace;" id="toroidalToolTip" type="button" class="btn btn-warning btn-sm fw-bolder" data-bs-toggle="tooltip" data-bs-placement="right"
+            title="A toroidal array considers opposing edges (left-right / top-bottom) of the board to be stitched together">
+            i
+          </button>
+        </div>
+
+        <div class="form-check form-switch switch-warning">
+          <input onchange="togglePause()" class="form-check-input" data-onstyle="bg-warning" type="checkbox" id="pauseButton">
+          <label class="form-check-label" for="pauseButton">Pause</label>
+        </div>
+      </div>
+
+      <div class="row g-1 mb-2">
+        <div class="col-12">
+          <span class="text-dark">
+            Side length
+            <br>
+          </span>
+        </div>
+        <div class="col">
+          <div onchange="updateBoardSize()" id="boardSizeButtons" class="btn-group w-100" role="group">
+
+            <input type="radio" class="btn-check" name="boardSizeRadio" id="boardSizeRadio16" autocomplete="off" checked>
+            <label class="btn btn-outline-warning" for="boardSizeRadio16">16</label>
+
+            <input type="radio" class="btn-check" name="boardSizeRadio" id="boardSizeRadio32" autocomplete="off">
+            <label class="btn btn-outline-warning" for="boardSizeRadio32">32</label>
+
+            <input type="radio" class="btn-check" name="boardSizeRadio" id="boardSizeRadio64" autocomplete="off">
+            <label class="btn btn-outline-warning" for="boardSizeRadio64">64</label>
+
+            <input type="radio" class="btn-check" name="boardSizeRadio" id="boardSizeRadio128" autocomplete="off">
+            <label class="btn btn-outline-warning" for="boardSizeRadio128">128</label>
+
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-group mt-2 mb-1" role="group">
+        <button type="button" class="btn btn-outline-warning" id="resetButton">Random reset</button>
+
+        <button type="button" class="btn btn-outline-warning" id="gliderArmySpawnButton">Glider army</button>
+      </div>
+
+      <hr>
+      <a class="card-subtitle mb-2 gol" href="#infoModal" data-bs-toggle="modal" data-bs-target="#infoModal">How does it work?</a>
+    </div>
+  </div>
+
+
+  <div class="col-12 col-lg-6">
+
+    <div class="d-flex flex-column">
+      <div class="badge bg-warning text-dark text-wrap mb-1">
+        Generation
+        <span id="generationCount">
+          0
+        </span>
+      </div>
+      <span onclick="updateBoardSize()" class="fw-bold text-center" id="periodicStateBlinker" data-bs-toggle="tooltip" data-bs-placement="bottom" title="The board is repeating. Reset?">
+        Pattern repeating
+      </span>
+    </div>
+
+    <div class="mb-4">
+      <canvas class="border border-warning" id="myCanvas" width="512" height="512"></canvas>
+      <script type="text/javascript" src="{% link assets/js/gol.js %}"></script>
+    </div>
+  </div>
+</div>

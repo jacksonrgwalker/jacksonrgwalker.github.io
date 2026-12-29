@@ -1,0 +1,129 @@
+---
+title: Cities by Roads
+description: "Draw a city using only its streets. Search for a place and save the map as a print."
+layout: default
+tags: ["maps", "OpenStreetMap", "generative art"]
+project_date: "Dec 2019"
+order_index: 0
+pinned: false
+---
+
+<link rel="stylesheet" href="{% link assets/css/cities-by-roads.css %}">
+
+<div class="roads">
+  <h1>{% include project-art.html art="cities-by-roads" %} Cities by Roads</h1>
+  <p>What does a city look like when all you can see are its streets?</p>
+
+  <noscript>Turn on JavaScript to draw a map, or scroll down to see the original San Diego drawing.</noscript>
+  <div class="road-studio" hidden>
+    <section class="road-location" aria-label="Location">
+      <form id="place-search" role="search">
+        <label for="place">Find a place</label>
+        <div class="road-search">
+          <input type="search" id="place" placeholder="City, landmark or lat, lon" required autocomplete="off" maxlength="160">
+          <button type="submit" aria-label="Search for a place" title="Search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          </button>
+        </div>
+        <select id="matches" aria-label="Matching places" hidden></select>
+      </form>
+      <div class="road-examples" aria-label="Example cities" role="group"></div>
+      <p id="road-error" role="alert"></p>
+    </section>
+
+    <div class="road-preview">
+      <button type="button" id="road-enlarge" disabled aria-label="Enlarge map" title="Enlarge map">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+      </button>
+      <canvas id="road-print" width="1200" height="1200" aria-label="Road network"></canvas>
+      <span id="road-status" role="status">Drawing San Diego…</span>
+    </div>
+
+    <div class="road-settings">
+      <div class="road-heading">
+        <label for="road-title">Print title</label>
+        <button type="button" id="road-reset">Reset style</button>
+      </div>
+      <input id="road-title" maxlength="48" placeholder="Untitled" autocomplete="off" spellcheck="false">
+      <fieldset>
+        <legend>Map width</legend>
+        <div class="road-widths">
+          {% assign widths = "2,5,10,20" | split: "," %}
+          {% for km in widths %}
+          <label><input class="sr-only" type="radio" name="map-width" value="{{ km }}000"><span>{{ km }} km</span></label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      <div class="road-heading">
+        <label for="road-weight">Line weight</label>
+        <output for="road-weight"></output>
+      </div>
+      <input type="range" id="road-weight" min="0.5" max="2" step="0.1" value="1">
+      <fieldset>
+        <legend>Ink &amp; paper</legend>
+        <div class="road-swatches">
+          {% assign themes = "Black on ivory:191916:fdfcf8,Gold on navy:fce4a2:152c47,Blue on ice:1648a4:edf4fc,Rust on peach:a63b24:fff1dd,White on spruce:f8f4de:143e36" | split: "," %}
+          {% for theme in themes %}
+          {% assign pair = theme | split: ":" %}
+          <label title="{{ pair[0] }}">
+            <input type="radio" class="sr-only" name="map-theme" value="#{{ pair[1] }}" data-paper="#{{ pair[2] }}" aria-label="{{ pair[0] }}" {% if forloop.first %}checked{% endif %}>
+            <span style="--ink:#{{ pair[1] }}; --paper:#{{ pair[2] }}"></span>
+          </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      <div class="road-exports">
+        <select aria-label="PNG dimensions" id="road-size">
+          <option value="800">800 × 800 px</option>
+          <option value="1200" selected>1,200 × 1,200 px</option>
+          <option value="2000">2,000 × 2,000 px</option>
+        </select>
+        <div>
+          <button class="button" id="road-png" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+            Download PNG
+          </button>
+          <button id="road-svg" type="button" aria-label="Download SVG" title="Download SVG" disabled>SVG</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="road-credit">Maps by <a href="https://openfreemap.org/">OpenFreeMap</a> and <a href="https://openmaptiles.org/">© OpenMapTiles</a> with data from <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>. Place searches go to <a href="https://photon.komoot.io/">Photon</a>.</p>
+
+  <dialog id="road-dialog" aria-label="Enlarged map">
+    <button type="button" aria-label="Close map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    <div><canvas width="2000" height="2000" aria-label="Enlarged street drawing"></canvas></div>
+  </dialog>
+
+  <section class="road-history">
+    <figure>
+      <img src="{% link assets/img/cities-by-roads/san-diego-2019.webp %}" width="960" height="850" alt="The original gray street drawing of San Diego, with the bay curving around Coronado" loading="lazy">
+      <figcaption>San Diego, from my December 2019 notebook. <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></figcaption>
+    </figure>
+    <div>
+      <h2>Thirteen cities in a notebook</h2>
+      <p>In December 2019, I used <a href="https://osmnx.readthedocs.io/">OSMnx</a> to draw the streets of 13 U.S. cities in a Jupyter notebook. I wanted to see how much of a city I could recognize from its roads alone.</p>
+      <p>Take San Diego. Look at the empty space along the bottom of the map. You can trace the outline of the bay without drawing a drop of water.</p>
+      <p>In January 2022, I put a <a href="https://github.com/jacksonrgwalker/jacksonrgwalker.github.io/blob/d97bd298d06efe4feea9c6c730ca062dc1ffdc0a/static/projects/Cities%20By%20Roads.html">shorter version</a> on this site featuring <a href="{% link assets/img/cities-by-roads/san-diego-2022.webp %}">San Diego</a>. In December 2026, I rebuilt it so you can draw a place you know. The interactive map starts at the same coordinates as the 2022 version.</p>
+      <details>
+        <summary>See the San Diego code from 2022</summary>
+        <p>This Python excerpt uses the OSMnx syntax from the 2022 version.</p>
+        <pre><code>import osmnx as ox
+import matplotlib.pyplot as plt
+
+G = ox.graph_from_point(
+    [32.755263, -117.134800],
+    distance=15000,
+    network_type='drive'
+)
+fig, ax = ox.plot_graph(
+    G, edge_alpha=1, node_alpha=0,
+    fig_height=15, dpi=300
+)
+fig.tight_layout()</code></pre>
+      </details>
+    </div>
+  </section>
+</div>
+
+<script type="module" src="{% link assets/js/cities-by-roads/app.js %}"></script>

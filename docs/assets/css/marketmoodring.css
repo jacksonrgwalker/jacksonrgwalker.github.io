@@ -1,0 +1,255 @@
+.project-content:has(.mood) { padding-top: clamp(1rem, 2vw, 1.75rem); }
+.project-content:has(.mood) .back-link { margin-bottom: .85rem; }
+
+.mood {
+  --line: #ddded5;
+  --muted: #62635c;
+  --common: #138574;
+  --rare: #e16340;
+  --paper: #fdfcf8;
+  font-variant-numeric: tabular-nums;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.mood h1, .mood-intro, .mood-actions, .mood button, .mood-row,
+.mood-notes, .key, .key span, .mood legend, .score, .score span {
+  display: flex;
+  align-items: center;
+}
+
+.mood-intro, .mood-row, .mood-notes { justify-content: space-between; gap: 1rem; }
+.mood-intro { margin-bottom: 1.75rem; flex-wrap: wrap; }
+.mood h1 { gap: .27em; font-size: clamp(2.4rem, 4.25vw, 3.5rem); margin-bottom: .22em; }
+#mood-ring { width: 1.04em; height: 1.04em; flex: none; transform: rotate(-90deg); }
+.mood-intro p { margin: 0; font-size: 1.125rem; }
+.mood-actions { position: relative; gap: .65rem; }
+.mood button, .mood input { font: inherit; color: inherit; }
+.mood button, .mood summary, .mood input:not([type=number]), .counts label { cursor: pointer; }
+.mood :focus-visible { outline: 3px solid #3263ba; outline-offset: 3px; }
+.mood button {
+  gap: .5rem;
+  justify-content: center;
+  border: 0;
+  border-radius: .6rem;
+  letter-spacing: inherit;
+  font-weight: 700;
+  padding: 0;
+  background: transparent;
+}
+.mood button svg {
+  width: 1.2em;
+  height: 1.2em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mood-actions button { min-height: 3rem; padding: .7rem 1.15rem; }
+#generate { background: #fcc82f; }
+#generate:hover { background: #f4b900; }
+#share { border: 1px solid #cccac1; }
+#share:hover { background: #f1f0e9; }
+#share-status:not(:empty) {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  top: calc(100% + .35rem);
+  padding: .3rem .7rem;
+  border-radius: .4rem;
+  background: #191916;
+  color: white;
+  font-size: .9rem;
+}
+#mood-error:not(:empty) { margin: 1rem 0; color: #a03719; }
+.results[aria-busy=true] { cursor: progress; }
+
+.mood-app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(19.75rem, 29%, 21.5rem);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.mood h2 { font-size: 1.45rem; letter-spacing: -.035em; }
+.mood h2 small { margin-left: .4rem; color: var(--muted); font-size: .875rem; font-weight: 500; letter-spacing: -.015em; }
+.mood h3 { font-size: 1rem; letter-spacing: -.018em; font-weight: 700; }
+.common { --accent: var(--common); }
+.rare { --accent: var(--rare); }
+.key { gap: 1.2rem; font-size: .925rem; font-weight: 550; }
+.key span, .mood legend, .score span { gap: .45em; }
+.key span::before, .mood legend:not(.sr-only)::before, .score span::before {
+  content: "";
+  width: .7em;
+  height: .7em;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Every day occupies the same column in the plot and all three strips. */
+.results {
+  --axis: 3.25rem;
+  padding: 1.75rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  min-width: 0;
+}
+.timeline {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-rows: minmax(16rem, 1fr) auto;
+  gap: 1.35rem;
+}
+.timeline canvas { display: block; width: 100%; min-width: 0; }
+#price { height: 100%; min-height: 0; grid-row: 1; contain: size; }
+.tracks { grid-row: 2; margin-left: var(--axis); display: grid; gap: 1rem; }
+.tracks .mood-row { margin-bottom: .45rem; min-height: 1.4rem; }
+.strip { height: 1.125rem; border-radius: .25rem; }
+.score { flex-wrap: wrap; color: var(--muted); gap: .25em .85em; font-size: .875rem; }
+#inspect { position: absolute; inset: 0 0 0 var(--axis); cursor: crosshair; touch-action: pan-y; }
+#cursor { position: absolute; height: 100%; border-left: 1px dashed #191916; pointer-events: none; }
+#cursor::after {
+  content: "";
+  position: absolute;
+  top: var(--point);
+  transform: translate(-55%, -50%);
+  width: .8rem;
+  height: .8rem;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: #191916;
+}
+#reading {
+  position: absolute;
+  top: .6rem;
+  left: .8rem;
+  width: max-content;
+  background: #191916;
+  color: white;
+  font-size: .825rem;
+  line-height: 1.65;
+  padding: .65rem .85rem;
+  border-radius: .5rem;
+}
+#cursor.flip #reading { right: .8rem; left: auto; }
+#reading strong { font-size: .95rem; display: block; margin-bottom: .25rem; }
+#reading div { display: flex; justify-content: space-between; gap: 1rem; }
+
+/* Simulation controls */
+#settings {
+  border-left: 1px solid var(--line);
+  border-radius: 0 1rem 1rem 0;
+  background: #f8f8f2;
+  padding: 1.65rem 1.6rem 1.4rem;
+  font-size: .925rem;
+  font-weight: 500;
+}
+#settings button { font-size: .875rem; font-weight: 600; gap: .3rem; min-height: 2rem; }
+#settings button:hover, .mood summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+.mood fieldset { margin: 1.2rem 0 0; padding: 0; min-width: 0; border: 0; }
+.mood legend { font-size: 1.025rem; font-weight: 750; padding: 0; margin-bottom: .65rem; }
+.mood output { font-weight: 700; }
+.mood input[type=range] {
+  appearance: none;
+  width: 100%;
+  display: block;
+  margin: 0;
+  height: 1.55rem;
+  background: linear-gradient(to right, var(--accent) var(--fill), #dedfd6 var(--fill))
+              center / 100% .3rem no-repeat;
+}
+.mood input[type=range]:not(:last-child) { margin-bottom: .5rem; }
+.mood input[type=range]::-webkit-slider-thumb {
+  appearance: none;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  background: #fff;
+}
+.mood input[type=range]::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  background: #fff;
+}
+.mood .options { border-top: 1px solid var(--line); padding-top: 1.2rem; }
+.options .mood-row { gap: .5rem; margin-bottom: .9rem; }
+.options .counts, #seed {
+  background: #fff;
+  border: 1px solid #cccdc2;
+  border-radius: .5rem;
+  height: 2.35rem;
+  width: 8.6rem;
+}
+.counts { display: flex; padding: 2px; }
+.counts label { flex: 1; }
+.counts span { display: grid; place-items: center; height: 100%; border-radius: .35rem; font-weight: 650; }
+.counts label:hover span { background: #f1f0e9; }
+.counts input:checked + span { color: #fff; background: #191916; }
+.counts input:focus-visible + span { outline: 3px solid #3263ba; }
+#seed { padding-inline: .5rem; font-size: 1rem; appearance: textfield; }
+#seed::-webkit-inner-spin-button { appearance: none; }
+.mood summary { width: fit-content; font-weight: 650; }
+.mood summary::marker { font-size: .8em; }
+.options details label { display: flex; gap: .5rem; align-items: center; margin-top: .65rem; }
+.options input { accent-color: #191916; margin: 0; }
+.mood-notes { align-items: flex-start; margin-top: 1.15rem; flex-wrap: wrap; }
+.mood-notes summary { line-height: 2.75rem; }
+.mood-notes details { max-width: 45rem; }
+.mood-notes p { margin: .75rem 0; line-height: 1.65; }
+.mood-notes .actions { gap: 1.5rem; }
+
+@media (max-width: 68rem) {
+  .mood-intro p { font-size: 1rem; }
+  #share span { display: none; }
+  #share { width: 3rem; padding: 0; }
+  .results { padding: 1.6rem 1.25rem; }
+}
+@media (max-width: 56rem) {
+  .mood-app { grid-template-columns: 100%; }
+  #settings {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0 0 1rem 1rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+    padding: 1.25rem;
+  }
+  #settings > .mood-row, .options { grid-column: 1 / -1; }
+  .timeline { grid-template-rows: clamp(13rem, 36vw, 17rem) auto; }
+  .tracks { gap: .85rem; }
+  #share span { display: inline; }
+  #share { width: auto; padding-inline: 1rem; }
+}
+@media (max-width: 40rem) {
+  .mood h1 { font-size: min(8.5vw, 2.5rem); margin-bottom: .5rem; }
+  .mood-intro { margin-bottom: 1.2rem; }
+  .mood-actions { width: 100%; }
+  .mood-actions button, #share { min-height: 2.8rem; padding: .5rem .7rem; font-size: .925rem; }
+  #generate { flex: 1; }
+  .mood h2 { font-size: 1.15rem; }
+  .mood h2 small { display: none; }
+  .mood h3 { font-size: .925rem; }
+  .key { font-size: .8rem; gap: .75rem; }
+  .results { --axis: 2.4rem; padding: 1rem; gap: 1rem; }
+  .timeline { gap: 1rem; }
+  .tracks .mood-row { flex-wrap: wrap; gap: .15rem .5rem; margin-bottom: .35rem; }
+  .score { font-size: .775rem; }
+  .strip { height: .9rem; }
+  #reading { font-size: .75rem; padding: .5rem; }
+  #reading div { gap: .4rem; }
+  #settings { display: block; padding: 1rem; }
+  .mood-notes { gap: 0; }
+}
+@media (max-width: 23rem) {
+  #share span { display: none; }
+  .results > .mood-row { flex-wrap: wrap; gap: .5rem; }
+  .options .counts, #seed { width: 7.5rem; }
+}

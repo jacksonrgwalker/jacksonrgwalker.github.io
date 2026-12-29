@@ -1,0 +1,47 @@
+---
+tags: ["AI", "python", "tensorflow", "MNIST", "neural networks"]
+description: "Draw a digit and watch a neural network decide which number it sees."
+title: "Neural Net Number Namer"
+layout: default
+order_index: 3
+project_date: "Jun 2020"
+pinned: false
+---
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@2.0.0/dist/tf.min.js"></script>
+<script src="https://d3js.org/d3.v4.js"></script>
+<script src="/assets/js/NNNN/funcs.js"></script>
+<script src="/assets/js/drawingCanvas/drawingCanvas.js"></script>
+
+
+<div class="digit-demo">
+    <h1>Draw a digit</h1>
+    <button type="button" onclick="clearDrawingAndPrediction()" disabled>Clear drawing</button>
+    <canvas id="drawing-canvas" width="392" height="392" aria-label="Draw a digit from 0 to 9"></canvas>
+
+    {% assign layers = "2,8,10" | split: "," %}
+    {% for layer in layers %}
+    <div class="convolutions">
+        {% assign size = 14 %}
+        {% if layer == "2" %}{% assign size = 28 %}{% endif %}
+        {% for convolution_num in (0..7) %}
+        <canvas id="layer-{{layer}}-conv-{{convolution_num}}" width="{{ size }}" height="{{ size }}"></canvas>
+        {% endfor %}
+    </div>
+    {% endfor %}
+    <div id="predictionPlot"></div>
+    <p id="predictionText" aria-live="polite"></p>
+</div>
+
+<script src="/assets/js/NNNN/chart.js"></script>
+<script>
+    var drawing = new CanvasDrawing('drawing-canvas', 25, "#ffcc00");
+    tf.loadLayersModel("/assets/models/NNNN_model/model.json").then(function (model) {
+        window.model = model
+        initializeConvolutionDrawings()
+        coldStart()
+        drawing.whileDrawingListeners.push(getPrediction, updatePlot)
+        drawing.canvas.style.cursor = 'crosshair'
+        document.querySelector('.digit-demo button').disabled = false
+    });
+</script>

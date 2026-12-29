@@ -1,0 +1,18 @@
+<header class="site-header">
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="/" aria-label="jwalk.io home">
+      {% unless page.url == '/' %}
+      <img id="logo" src="/assets/img/logo/jwalk_logo_animation_f1.svg" alt="" width="42" height="42">
+      {% endunless %}
+      jwalk.io
+    </a>
+
+    {% assign current_url = page.url | remove: ".html" %}
+    {% for item in site.data.navigation %}
+      <a href="{{ item.link }}"{% if current_url == item.link %} aria-current="page"{% elsif page.is_project and item.link == '/projects' %} aria-current="location"{% endif %}>{{ item.name }}</a>
+    {% endfor %}
+    <a class="resume-link" href="{{ site.data.redirect_reference[0].resume }}" target="_blank" rel="noopener">
+      Resume {% include arrow.html direction="diagonal" %}
+    </a>
+  </nav>
+</header>
