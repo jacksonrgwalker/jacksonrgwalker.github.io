@@ -23,7 +23,7 @@ A few projects to start with:
 git clone https://github.com/jacksonrgwalker/jacksonrgwalker.github.io.git
 ```
 
-Then follow the [setup guide](#local-jekyll-setup) below. Pushes to `main` publish the site through GitHub Actions.
+Then follow the [setup guide](#local-jekyll-setup) below. Pushes to `main` publish the site through GitHub Actions. The JavaScript tests in `tests/` run first, and a failing test stops the publish. Run them all with `node --test tests/*.test.mjs`.
 
 ## Update the résumé
 
