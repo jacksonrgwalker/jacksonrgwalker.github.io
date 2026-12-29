@@ -50,4 +50,4 @@ The first grader, GPT-5.4 nano, wrote out a verdict. The second used GPT-6 Luna 
 
 The new grader cut the median model response from 946 ms to 116 ms and made no mistakes on the 80 answers. I timed the model calls from my Mac, so those numbers leave out the rest of the trip through the game.
 
-Real play soon turned up answers the test had missed, like “space station” for the International Space Station. I grew the set to 104 answers and rewrote the rules. The earlier rules got 6 of 208 tries wrong. The new ones got them all right, with a median near 160 ms. I tuned the rules on those same answers, so I read that as a check against old mistakes, not proof the grader is perfect.
+Playing the game soon turned up answers the test had missed, like “space station” for the International Space Station. I grew the set to 104 answers and rewrote the rules. The earlier rules got 6 of 208 tries wrong. The new ones got them all right, with a median near 160 ms. I tuned the rules on those same answers, so I read that as a check against old mistakes, not proof the grader is perfect.
