@@ -63,6 +63,20 @@
   iframe { max-width: 100%; }
 }
 
+.case-study {
+  max-width: 44rem;
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding-top: 2.5rem;
+  border-top: 1px solid $rule;
+  h2 { margin-bottom: 1.5rem; }
+  h3 { margin: 2rem 0 .75rem; }
+  ul { margin: 0 0 1em; padding-left: 1.25em; }
+  li { color: $body; }
+  table { margin: 1.5rem 0; font-variant-numeric: tabular-nums; }
+  th, td { padding: .5rem clamp(.35rem, 1.5vw, .75rem); overflow-wrap: normal; }
+  td + td { white-space: nowrap; }
+}
+
 .digit-demo {
   max-width: 392px;
   margin: auto;
