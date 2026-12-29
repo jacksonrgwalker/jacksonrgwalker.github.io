@@ -25,7 +25,7 @@ description: >-
   I build AI agents at Moody’s. Explore my puzzle games,
   pen plotter drawings, and experiments with data and code.
 baseurl: "" # the subpath of your site, e.g. /blog
-url: "" # the base hostname & protocol for your site, e.g. http://example.com
+url: "https://jwalk.io" # link previews need absolute URLs
 twitter_username: jwalk_io
 github_username:  jacksonrgwalker
 
@@ -39,6 +39,15 @@ plugins:
 markdown: kramdown
 
 defaults:
+# Preview image for shared links. Set `image` in a page's front matter to override it.
+  - scope:
+      path: ""
+    values:
+      image:
+        path: /assets/img/social-card.png
+        width: 1200
+        height: 630
+        alt: Jackson Walker, data scientist and AI engineer
 # give every page in the projects folder the is_project: true flag so that we can automatically filter pages in the projects page  
   - scope:
       path: "projects"
