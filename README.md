@@ -1,6 +1,6 @@
 # jwalk.io
 
-This repository holds the source for [jwalk.io](https://jwalk.io), the personal website of Jackson Walker, an AI engineer. The site collects puzzle games, pen plotter drawings, and experiments with simulations, machine learning and running data.
+This repository holds the source for [jwalk.io](https://jwalk.io), the personal website of Jackson Walker, an AI engineer. The site collects puzzle games, pen plotter drawings, and experiments with simulations and machine learning.
 
 ## Where to look
 
