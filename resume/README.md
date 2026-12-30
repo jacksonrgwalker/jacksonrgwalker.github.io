@@ -6,7 +6,7 @@
 
 - Follow the [JSON Resume schema](https://jsonresume.org/schema). The layout uses `basics`, `work`, `projects`, `skills` and `education`. Keep the most recent entries first. Additional sections need a rendering rule in [build.py](build.py).
 - Each `work` entry represents one employer. Its dates cover the full tenure. Use `YYYY-MM` and omit `endDate` for the current employer. Use the latest title for `position`.
-- Set `custom.promotionCount` and `custom.latestPromotionDate` together or omit both. The latter is the date of the most recent promotion. Other renderers may ignore these fields.
+- List promotions in `custom.promotionDates` as `YYYY-MM` dates, or omit it. Set `custom.projectsSummary` at the top level for the line above the projects. An education entry shows its `startDate` when it has one. Other renderers may ignore the custom fields.
 - Each work highlight becomes a bullet. The renderer supports `**bold**` and `[label](https://example.org/)` in highlights. For each project, describe the product in `description` and the engineering work in `highlights`.
 - Keep [layout.docx](template/layout.docx) empty. It supplies page settings and named styles, including the Heading 1 divider. Use LibreOffice Writer to edit its styles.
 - Validation uses the local [JSON Resume 1.11.0 schema](schema/schema.json), distributed under the [upstream MIT license](schema/LICENSE). Keep the schema snapshot and the renderer in sync if upgrading.

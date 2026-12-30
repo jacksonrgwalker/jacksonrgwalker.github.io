@@ -52,28 +52,21 @@ def load_resume(source):
     return data
 
 
-def date_label(iso, full=False):
+def date_label(iso):
     parts = iso.split("-")
     if len(parts) == 1:
         return iso
-    names = calendar.month_name if full else calendar.month_abbr
-    return f"{names[int(parts[1])]} {parts[0]}"
+    return f"{calendar.month_abbr[int(parts[1])]} {parts[0]}"
 
 
 def promotion(job):
-    extra = job.get("custom", {})
-    count = extra.get("promotionCount", 0)
-    when = extra.get("latestPromotionDate")
-    if not count and not when:
-        return ""
-    if type(count) is not int or count < 1 or not re.fullmatch(r"\d{4}-(0[1-9]|1[012])", when or ""):
-        raise ValueError("Set a positive promotionCount and a YYYY-MM latestPromotionDate.")
-    if not job["startDate"][:7] <= when <= job.get("endDate", "9999")[:7]:
-        raise ValueError(f"Promotion falls outside the dates for {job['name']}.")
-    if count == 1:
-        return "Promoted in " + date_label(when, True)
-    times = "twice" if count == 2 else f"{count} times"
-    return f"Promoted {times}, most recently in {date_label(when, True)}"
+    dates = job.get("custom", {}).get("promotionDates", [])
+    for when in dates:
+        if not re.fullmatch(r"\d{4}-(0[1-9]|1[012])", when):
+            raise ValueError("Write each promotionDates entry as YYYY-MM.")
+        if not job["startDate"][:7] <= when <= job.get("endDate", "9999")[:7]:
+            raise ValueError(f"Promotion falls outside the dates for {job['name']}.")
+    return "Promoted " + ", ".join(map(date_label, sorted(dates))) if dates else ""
 
 
 def separator(p, narrow=False):
@@ -170,6 +163,10 @@ def document(data):
             prose(p, highlight)
 
     add("SELECTED AI PROJECTS", "Heading 1")
+    if intro := data.get("custom", {}).get("projectsSummary"):
+        p = add("", "Normal")
+        p.paragraph_format.space_after = Pt(9)
+        prose(p, intro)
     for i, project in enumerate(data["projects"]):
         p = add(project["name"], "Project")
         if i == 0:
@@ -204,7 +201,10 @@ def document(data):
             separator(p, True)
             prose(p, ed["summary"])
         separator(p, True)
-        p.add_run(date_label(ed["endDate"]), "Secondary")
+        dates = date_label(ed["endDate"])
+        if ed.get("startDate"):
+            dates = date_label(ed["startDate"]) + " - " + dates
+        p.add_run(dates, "Secondary")
     return doc
 
 

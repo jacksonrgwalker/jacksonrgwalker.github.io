@@ -26,16 +26,18 @@
       "position": "Associate Director, Data Science (AI Engineering)",
       "startDate": "2023-10",
       "custom": {
-        "promotionCount": 2,
-        "latestPromotionDate": "2025-07"
+        "promotionDates": [
+          "2024-01",
+          "2025-07"
+        ]
       },
       "highlights": [
-        "Serve as founding engineer and technical lead for **Report Intelligence**, shaping the architecture and product roadmap of the AI reporting platform that powers [Moody's Credit Memo](https://www.moodys.com/web/en/us/capabilities/gen-ai/agentic-solutions/credit-memo.html).",
-        "Report Intelligence pairs a chat agent with a second agent that writes reports in the background.",
-        "Built the chat agent so analysts can explore data and create reusable report templates in plain English.",
-        "Authored the template specification and built the background agent that follows each template to retrieve financial data, run the requested analyses and format each section of the report.",
-        "Made both agents available directly to clients and as reusable components in other Moody's products.",
-        "Test model upgrades for regressions by running deterministic checks on expected report content and using LLM judges to compare pairs of drafts and score individual reports against a rubric."
+        "Serve as founding engineer and technical lead for **Report Intelligence**, an AI reporting platform.",
+        "Designed the architecture around two agents, one for chat and one that writes reports in the background.",
+        "Generalized [Automated Credit Memo](https://www.moodys.com/web/en/us/insights/resources/whitepaper-acm.pdf), a fixed-template system that cut the time to write a credit memo from days to hours, into an engine that runs custom templates for any type of report.",
+        "Authored a Markdown and HTML template format with embedded LLM prompts, so layout stays consistent while a background agent gathers data, runs calculations and writes each section.",
+        "Built a chat agent that looks up data, edits documents live and helps analysts write their own templates.",
+        "Run evals on every type of change: deterministic checks, LLM-judged preference and rubric scoring."
       ]
     },
     {
@@ -45,8 +47,9 @@
       "startDate": "2022-02",
       "endDate": "2023-03",
       "custom": {
-        "promotionCount": 1,
-        "latestPromotionDate": "2022-09"
+        "promotionDates": [
+          "2022-09"
+        ]
       },
       "highlights": [
         "Cut batch processing time in half by rebuilding data pipelines with Python, SQL and AWS.",
@@ -60,8 +63,9 @@
       "startDate": "2019-07",
       "endDate": "2022-02",
       "custom": {
-        "promotionCount": 1,
-        "latestPromotionDate": "2021-08"
+        "promotionDates": [
+          "2021-08"
+        ]
       },
       "highlights": [
         "Led three analysts in forecasting demand, optimizing marketing spend and measuring store traffic."
@@ -74,7 +78,7 @@
       "description": "Daily history quiz with free-text answers",
       "url": "https://knewit.jwalk.io/",
       "highlights": [
-        "Cut median model latency from 946 ms to 116 ms in a test of two AI graders on 80 labeled answers."
+        "LLMs write each day's questions from Wikimedia's history feed and grade answers typed in any wording."
       ]
     },
     {
@@ -82,7 +86,7 @@
       "description": "Cooperative word game with asymmetric information",
       "url": "https://subtext.jwalk.io/",
       "highlights": [
-        "Benchmarked three models for the AI teammate with a scripted partner and chose one that matched the previous model's 36 wins in 36 simulated games at 54% lower estimated cost per game."
+        "An LLM plays as a practice partner, reading each one-word clue and replying with a clue of its own."
       ]
     },
     {
@@ -90,7 +94,7 @@
       "description": "Three daily puzzles where players put five items in order",
       "url": "https://sorted.jwalk.io/",
       "highlights": [
-        "Used an LLM for research and Python to sort items and reject ties, duplicates and missing sources."
+        "An LLM agent researches timely topics and gathers sourced figures to build each day's three puzzles."
       ]
     }
   ],
@@ -103,21 +107,34 @@
         "document parsing",
         "evaluations",
         "tool calling",
-        "structured outputs"
+        "MCP",
+        "RAG"
       ]
     },
     {
       "name": "Development",
       "keywords": [
         "Python",
+        "Pydantic",
+        "FastAPI",
+        "LangChain/LangSmith",
         "SQL",
         "TypeScript",
-        "FastAPI",
-        "React",
-        "PostgreSQL",
-        "PySpark",
+        "Angular",
+        "React"
+      ]
+    },
+    {
+      "name": "Infrastructure",
+      "keywords": [
+        "AWS",
+        "Cloudflare",
         "Docker",
-        "AWS"
+        "PostgreSQL",
+        "MongoDB",
+        "Jenkins",
+        "CircleCI",
+        "Linux"
       ]
     }
   ],
@@ -126,6 +143,7 @@
       "institution": "UC Berkeley, Haas School of Business",
       "studyType": "Master",
       "area": "Financial Engineering",
+      "startDate": "2023-03",
       "endDate": "2024-03",
       "summary": "Top 5%"
     },
@@ -136,5 +154,8 @@
       "endDate": "2019-06",
       "summary": "Regents Scholar, High Honors"
     }
-  ]
+  ],
+  "custom": {
+    "projectsSummary": "Three LLM-powered puzzle games that target the low-cost end of the cost-quality frontier."
+  }
 }
