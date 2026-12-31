@@ -12,3 +12,5 @@ vendor
 /resume/Jackson Walker Resume.md
 /resume/Jackson Walker Resume.txt
 /resume/__pycache__/
+# Application-specific PDFs and the private mapping of campaign IDs to jobs.
+/output/pdf/

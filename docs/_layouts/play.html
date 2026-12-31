@@ -1,0 +1,29 @@
+{% assign game = site.pages | where: "art", page.game | first -%}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <meta name="referrer" content="no-referrer">
+    <title>Play {{ game.title | escape }}</title>
+    <noscript><meta http-equiv="refresh" content="0; url={{ game.play_url | escape }}"></noscript>
+    {% include analytics.html manual=true %}
+  </head>
+  <body>
+    <p>Opening <a id="game" href="{{ game.play_url | escape }}">{{ game.title | escape }}</a>…</p>
+    <script>
+      // Use only the published game's URL. Never copy query parameters to the game.
+      const destination = document.getElementById('game').href;
+      let leaving = false;
+      function go() {
+        if (leaving) return;
+        leaving = true;
+        location.replace(destination);
+      }
+      // A blocked analytics script must never block the game.
+      setTimeout(go, 800);
+      gtag('event', 'page_view', {event_callback: go, event_timeout: 750});
+    </script>
+  </body>
+</html>

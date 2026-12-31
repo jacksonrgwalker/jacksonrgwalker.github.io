@@ -24,6 +24,20 @@ python3 tests/test_resume.py
 
 Open the PDF under `docs/assets/pdf/`. Review wrapping and spacing when the text or fonts change. For a one-off editable copy, open the generated `Jackson Walker Resume.docx` in LibreOffice Writer. A rebuild replaces local exports. The PDF contains selectable text and ordinary document metadata. It does not contain a copy of the source JSON.
 
+## Private application copies
+
+Use a separate campaign ID for each posting, including different roles at the same company. First rebuild the current public PDF as above, or pass an approved untagged PDF with `--pdf PATH`.
+
+```sh
+uv run --locked resume/application.py
+```
+
+Save the returned `campaign` beside the posting in the private application tracker. Use the PDF under `output/pdf/<campaign>/` for the attachment and the `form` links for fields or written answers. To refresh that application's PDF, rerun the command with `--id <campaign>`. Keep the mapping and private exports out of the published site. The generator changes only link targets for the homepage and three games.
+
+To review visits in GA4, open a free-form exploration with **Page location** as the row and **Views** as the value. Filter Page location for `utm_campaign=<campaign>`. The URL includes `utm_source=resume` or `utm_source=form` and `utm_content` names the destination. Game links record a page view on jwalk.io before forwarding to the game. Copy links without opening them to avoid counting your own visits.
+
+These visits can include scanners or forwarded links. Analytics blockers can prevent measurement. A visit cannot establish who clicked, whether a PDF was opened without a click, or whether someone played a game.
+
 ## Publishing
 
 The [Pages workflow](../.github/workflows/pages.yml) runs on pushes to `main`. Keep **Settings → Pages → Source** set to **GitHub Actions**.

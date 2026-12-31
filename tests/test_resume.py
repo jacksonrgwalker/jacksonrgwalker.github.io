@@ -5,6 +5,7 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 from zipfile import ZipFile
 
 
@@ -16,7 +17,8 @@ class ResumeBuild(unittest.TestCase):
         self.source = self.root / "resume"
         self.source.mkdir()
         original = Path(__file__).resolve().parents[1] / "resume"
-        for entry in ["build.py", "build.py.lock", "resume.json", "schema", "template"]:
+        for entry in ["build.py", "build.py.lock", "application.py", "application.py.lock",
+                      "resume.json", "schema", "template"]:
             src = original / entry
             (shutil.copytree if src.is_dir() else shutil.copy2)(src, self.source / entry)
         self.data = json.loads((self.source / "resume.json").read_text(encoding="utf-8"))
@@ -37,6 +39,37 @@ class ResumeBuild(unittest.TestCase):
             self.assertEqual(result.returncode, 0, log)
             self.assertIn("Verified one tagged page", log)
             self.assertEqual(self.public_json.read_bytes(), (self.source / "resume.json").read_bytes())
+
+    def test_application_copies_keep_public_pdf_and_separate_sources(self):
+        self.build()
+        baseline = self.pdf.read_bytes()
+        command = ["uv", "run", "--locked", "resume/application.py"]
+
+        def generate(*args):
+            return json.loads(subprocess.check_output(command + list(args), cwd=self.root, timeout=90))
+
+        first, second = generate(), generate()
+        self.assertNotEqual(first["campaign"], second["campaign"])
+        self.assertEqual(first, generate("--id", first["campaign"]))
+        for copy in (first, second):
+            campaign = copy["campaign"]
+            self.assertRegex(campaign, r"^p[0-9a-f]{12}$")
+            private = self.root / "output/pdf" / campaign / "Jackson Walker Resume.pdf"
+            self.assertEqual(Path(copy["pdf"]).resolve(), private.resolve())
+            self.assertNotEqual(private.read_bytes(), baseline)
+            for source in ("form", "resume"):
+                self.assertEqual(set(copy[source]), {"website", "knewit", "subtext", "sorted"})
+                for name, link in copy[source].items():
+                    url = urlsplit(link)
+                    self.assertEqual((url.scheme, url.netloc), ("https", "jwalk.io"))
+                    self.assertEqual(url.path, "/" if name == "website" else f"/play/{name}/")
+                    self.assertEqual(parse_qs(url.query), {
+                        "utm_source": [source], "utm_medium": ["referral"],
+                        "utm_campaign": [campaign], "utm_content": [name],
+                    })
+        result = subprocess.run(command + ["--id", "../bad"], cwd=self.root, capture_output=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(self.pdf.read_bytes(), baseline)
 
     def test_json_changes_rebuild_exports_and_errors_preserve_previous_pdf(self):
         self.build()
