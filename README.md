@@ -97,6 +97,16 @@ bundle install
 bundle exec jekyll serve
 ```
 
+## Walking logo
+
+`docs/_includes/walker.html` holds the standing pose. `docs/assets/js/walker.js` moves the figure through five poses measured from the original drawings in `docs/assets/img/logo`. It walks one stride when a page opens and keeps walking while the pointer is over it. It stands still for visitors who prefer reduced motion.
+
+If you change the poses or outlines, copy the new standing pose into the include. The test fails when the two differ.
+
+```sh
+node --test tests/walker.test.mjs
+```
+
 ## Market Mood Ring
 
 Open `/projects/marketmoodring.html` on the Jekyll server. The simulation and both models run in a browser worker with no separate build or API. The simulator preserves the original NumPy seed sequence. The browser uses deterministic model initialization and computes Wasserstein distances directly on sorted ten-day samples, so fitted labels can differ from the Python research code.
